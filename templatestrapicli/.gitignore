@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+.next/
+dist/
+build/
+.strapi/
+.strapi-updater.json
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & caches
+*.log
+.cache/
+coverage/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# TS incremental build info
+*.tsbuildinfo
+
+# strapi/ 运行态产物（代码本身入库；node_modules/dist/.env* 已被上方全局规则覆盖）
+strapi/.tmp/
+strapi/.seed-token
+strapi/.preview-token
+strapi/public/uploads/*
+!strapi/public/uploads/.gitkeep
+
+# 部署（10 号工单）：TLS 证书与密钥不入库（deploy/.env 已被上方 .env 规则忽略）
+deploy/certs/
+# ACME HTTP-01 webroot（certbot renew 写入的挑战文件，运行时产物）
+deploy/certbot-www/
+# 备份产物落在宿主 BACKUP_DIR，仓库内不放；此处仅防误执行到 deploy/backup 下的残留
+deploy/backup/*.tar.gz
+deploy/backup/*.sql.gz

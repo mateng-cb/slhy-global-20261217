@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_sections_process_flows",
+  "info": {
+    "displayName": "流程步骤",
+    "description": "步骤序列（研究诊断→持续运营等）：步骤序号由前端按变体渲染（横向阿拉伯 / 纵向中文数字），不入库；footnote 承载「交付」脚注"
+  },
+  "options": {},
+  "attributes": {
+    "head": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.section-head"
+    },
+    "steps": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.card"
+    },
+    "orientation": {
+      "type": "enumeration",
+      "enum": ["horizontal", "vertical"],
+      "default": "horizontal"
+    },
+    "theme": {
+      "type": "enumeration",
+      "enum": ["default", "tint"],
+      "default": "default"
+    }
+  }
+}

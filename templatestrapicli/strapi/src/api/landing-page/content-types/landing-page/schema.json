@@ -1,0 +1,94 @@
+{
+  "kind": "collectionType",
+  "collectionName": "landing_pages",
+  "info": {
+    "singularName": "landing-page",
+    "pluralName": "landing-pages",
+    "displayName": "专题落地页",
+    "description": "白皮书等营销专题页：sections 纯区块拼装 + navSimple 极简导航（brand + 锚点 + 获取按钮）"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "slug": {
+      "type": "string",
+      "required": true,
+      "unique": false,
+      "minLength": 1,
+      "regex": "^[A-Za-z0-9-_.~]+$"
+    },
+    "site": {
+      "type": "enumeration",
+      "enum": ["main", "hq"],
+      "default": "main",
+      "required": true
+    },
+    "navSimple": {
+      "type": "boolean",
+      "default": true
+    },
+    "navLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.footer-link"
+    },
+    "navTitle": {
+      "type": "string",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "navOrder": {
+      "type": "integer"
+    },
+    "navHidden": {
+      "type": "boolean",
+      "default": false
+    },
+    "navParent": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::page.page"
+    },
+    "ctaLabel": {
+      "type": "string",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "ctaUrl": {
+      "type": "string"
+    },
+    "disclaimer": {
+      "type": "text",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "sections": {
+      "type": "dynamiczone",
+      "components": [
+        "sections.hero",
+        "sections.card-grid",
+        "sections.signal-band",
+        "sections.process-flow",
+        "sections.split-media",
+        "sections.content-grid",
+        "sections.stat-strip",
+        "sections.cta-band",
+        "sections.logo-wall",
+        "sections.solution-list"
+      ]
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

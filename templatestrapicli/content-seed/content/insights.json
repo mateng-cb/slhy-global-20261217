@@ -1,0 +1,218 @@
+{
+  "insightEntries": [
+    {
+      "title": "中国算力出海产业白皮书",
+      "slug": "example-whitepaper",
+      "category": "whitepaper",
+      "excerpt": "梳理中国算力与 AI 应用出海的产业格局、区域路径与合作机制，联合产业机构发布。",
+      "link": "/whitepaper",
+      "publishDate": "2026-09-02T09:00:00.000Z"
+    },
+    {
+      "title": "东南亚算力市场进入研究",
+      "slug": "example-market-research",
+      "category": "market",
+      "excerpt": "覆盖新加坡、马来西亚、印尼、泰国的数据中心供需、政策与渠道结构。",
+      "link": "#",
+      "publishDate": "2026-08-18T09:00:00.000Z"
+    },
+    {
+      "title": "Token 跨境服务标准（第一阶段）",
+      "slug": "example-standard-phase1",
+      "category": "standard",
+      "excerpt": "与产业机构联合研制的词元跨境流动机制与技术标准阶段性成果。",
+      "link": "#",
+      "publishDate": "2026-07-25T09:00:00.000Z"
+    },
+    {
+      "title": "行业服务能力测评报告",
+      "slug": "example-certification-report",
+      "category": "certification",
+      "excerpt": "面向重点区域机房与云服务的可用性、能效与服务能力测评结果。",
+      "link": "#",
+      "publishDate": "2026-06-30T09:00:00.000Z"
+    }
+  ],
+  "news": [
+    {
+      "title": "示例动态一：行业生态年会承办",
+      "slug": "example-annual-conference",
+      "category": "event",
+      "excerpt": "示例新闻摘要占位：活动类动态，externalUrl 指向外链报道。",
+      "externalUrl": "https://news.example.com/example-annual-conference",
+      "ctaText": "查看报道 →",
+      "displayDate": null,
+      "publishDate": "2026-06-30T09:00:00.000Z",
+      "location": "示例市"
+    },
+    {
+      "title": "示例全球伙伴共同体正式启动",
+      "slug": "example-alliance-launch",
+      "category": "event",
+      "excerpt": "示例新闻摘要占位：合作类动态，externalUrl 指向外链报道。",
+      "externalUrl": "https://news.example.com/example-alliance-launch",
+      "ctaText": "查看报道 →",
+      "displayDate": null,
+      "publishDate": "2026-06-29T09:00:00.000Z",
+      "location": "示例市"
+    },
+    {
+      "title": "示例研究合作共创启动",
+      "slug": "example-joint-lab",
+      "category": "report",
+      "excerpt": "示例新闻摘要占位：研究合作类动态，externalUrl 指向外链报道。",
+      "externalUrl": "https://news.example.com/example-joint-lab",
+      "ctaText": "查看报道 →",
+      "displayDate": null,
+      "publishDate": "2026-05-20T09:00:00.000Z",
+      "location": "示例市"
+    }
+  ],
+  "pages": [
+    {
+      "title": "研究与洞察",
+      "slug": "insights",
+      "site": "main",
+      "locale": "zh-Hans",
+      "published": true,
+      "navTitle": "研究与洞察",
+      "navOrder": 2,
+      "ctaLabel": "联系我们",
+      "ctaUrl": "#contact",
+      "seo": {
+        "title": "研究与洞察｜示例站点",
+        "description": "示例洞察栏目页 SEO 描述占位：insightList 区块数据源演示，洞察条目由 insight-entry 内容类型承载。"
+      },
+      "sections": [
+        {
+          "__component": "sections.hero",
+          "theme": "content",
+          "eyebrow": "研究与洞察",
+          "heading": "示例洞察栏目主标题<br />占位第二行",
+          "lead": "示例洞察栏目导语占位：说明栏目承载的研究类型与内容组织方式。",
+          "detail": "示例补充说明占位：交代洞察内容的发布机制、合作形式与更新频率。",
+          "rightPanel": {
+            "kind": "govCard",
+            "eyebrow": "研究体系",
+            "title": "研究为服务项目提供方法与判断依据",
+            "caption": "白皮书与产业报告、市场研究、服务标准与测评认证成果，在下方洞察内容中持续发布。",
+            "link": "#insights",
+            "ctaText": "点击查看 →"
+          }
+        },
+        {
+          "__component": "sections.content-grid",
+          "kind": "insightList",
+          "newsLimit": 8,
+          "head": {
+            "eyebrow": "INSIGHTS",
+            "heading": "洞察内容",
+            "lead": "示例洞察列表导语占位：条目由 insight-entry 内容类型提供，按发布时间倒序。"
+          },
+          "moreLabel": "查看全部洞察 →",
+          "moreUrl": "/insights/all"
+        },
+        {
+          "__component": "sections.card-grid",
+          "theme": "navy",
+          "layout": "research",
+          "columns": "auto",
+          "head": {
+            "eyebrow": "EXAMPLE RESEARCH",
+            "heading": "示例研究方向组标题",
+            "lead": "示例导语占位：图标（icon 媒体字段）与序号由前端渲染。",
+            "align": "left"
+          },
+          "cards": [
+            {
+              "heading": "示例研究方向一",
+              "body": "示例方向说明占位：一句话概括该方向的内容范围。",
+              "icon": "placeholder-icon.svg",
+              "iconAlt": ""
+            },
+            {
+              "heading": "示例研究方向二",
+              "body": "示例方向说明占位：一句话概括该方向的内容范围。",
+              "icon": "placeholder-icon.svg",
+              "iconAlt": ""
+            },
+            {
+              "heading": "示例研究方向三",
+              "body": "示例方向说明占位：一句话概括该方向的内容范围。",
+              "icon": "placeholder-icon.svg",
+              "iconAlt": ""
+            },
+            {
+              "heading": "示例研究方向四",
+              "body": "示例方向说明占位：一句话概括该方向的内容范围。",
+              "icon": "placeholder-icon.svg",
+              "iconAlt": ""
+            },
+            {
+              "heading": "示例研究方向五",
+              "body": "示例方向说明占位：一句话概括该方向的内容范围。",
+              "icon": "placeholder-icon.svg",
+              "iconAlt": ""
+            },
+            {
+              "heading": "示例研究方向六",
+              "body": "示例方向说明占位：一句话概括该方向的内容范围。",
+              "icon": "placeholder-icon.svg",
+              "iconAlt": ""
+            }
+          ]
+        },
+        {
+          "__component": "sections.content-grid",
+          "kind": "insight",
+          "linkCards": false,
+          "featured": true,
+          "head": {
+            "eyebrow": "EXAMPLE INSIGHT",
+            "heading": "示例洞察卡组标题",
+            "lead": "示例导语占位：手动维护的洞察卡片（tag + 标题 + 摘要）。",
+            "align": "center"
+          },
+          "cards": [
+            {
+              "tag": "WHITE PAPER",
+              "heading": "示例联合研究计划",
+              "body": "示例洞察卡摘要占位：一句话概括该内容主题。",
+              "ctaText": "联合研究伙伴征集中"
+            },
+            {
+              "tag": "REPORT",
+              "heading": "示例测评报告发布",
+              "body": "示例洞察卡摘要占位：一句话概括该内容主题。"
+            },
+            {
+              "tag": "STANDARD",
+              "heading": "示例服务标准启动",
+              "body": "示例洞察卡摘要占位：一句话概括该内容主题。"
+            }
+          ]
+        },
+        {
+          "__component": "sections.content-grid",
+          "kind": "news",
+          "newsLimit": 3,
+          "head": {
+            "eyebrow": "NEWS",
+            "heading": "动态",
+            "lead": "示例动态导语占位：条目由 news-item 内容类型提供。"
+          }
+        },
+        {
+          "__component": "sections.cta-band",
+          "anchor": "contact",
+          "eyebrow": "EXAMPLE CTA",
+          "heading": "示例洞察栏目行动号召占位",
+          "text": "示例说明占位：按钮默认跳转 site-config-main 的 formUrl。",
+          "buttons": [
+            { "label": "联系我们", "type": "primary" }
+          ]
+        }
+      ]
+    }
+  ]
+}

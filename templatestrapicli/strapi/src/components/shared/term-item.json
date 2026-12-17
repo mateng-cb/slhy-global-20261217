@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_shared_term_items",
+  "info": {
+    "displayName": "词条项"
+  },
+  "options": {},
+  "attributes": {
+    "term": {
+      "type": "string"
+    },
+    "text": {
+      "type": "text"
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "required": false
+    }
+  }
+}

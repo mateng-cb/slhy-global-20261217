@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_sections_logo_walls",
+  "info": {
+    "displayName": "Logo 墙",
+    "description": "生态伙伴 Logo 分组卡（3.3 设计稿）：区块标题 + 四色分组卡横排"
+  },
+  "options": {},
+  "attributes": {
+    "head": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.section-head"
+    },
+    "groups": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.logo-group"
+    }
+  }
+}

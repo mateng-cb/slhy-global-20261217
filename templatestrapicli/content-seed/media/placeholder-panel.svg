@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="示例配图占位">
+  <!-- 脚手架占位配图（内容媒体示例）：新项目换为真实内容图 -->
+  <rect width="800" height="600" fill="#eef2f7"/>
+  <rect x="24" y="24" width="752" height="552" rx="16" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="12 10"/>
+  <g fill="#64748b" font-family="'PingFang SC','Microsoft YaHei',sans-serif" text-anchor="middle">
+    <rect x="330" y="200" width="140" height="90" rx="12" fill="#dde5ee" stroke="none"/>
+    <path d="M350 272 l28 -34 20 22 30 -40 32 52 z" fill="#8aa3c2" stroke="none"/>
+    <circle cx="368" cy="222" r="9" fill="#8aa3c2" stroke="none"/>
+    <text x="400" y="340" font-size="30" font-weight="700" stroke="none">示例配图</text>
+    <text x="400" y="378" font-size="18" stroke="none">替换为真实内容图片（800 x 600）</text>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+{
+  "collectionName": "components_sections_split_medias",
+  "info": {
+    "displayName": "图文分栏",
+    "description": "左文右卡分栏区块：右侧为媒体面板（govCard/showcase/screen 等 kind 变体）"
+  },
+  "options": {},
+  "attributes": {
+    "head": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.section-head"
+    },
+    "lead": {
+      "type": "text"
+    },
+    "checks": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.list"
+    },
+    "actions": {
+      "type": "component",
+      "repeatable": true,
+      "max": 2,
+      "component": "elements.action"
+    },
+    "rightPanel": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.media-panel"
+    },
+    "theme": {
+      "type": "enumeration",
+      "enum": ["default", "tint", "dark"],
+      "default": "default"
+    }
+  }
+}

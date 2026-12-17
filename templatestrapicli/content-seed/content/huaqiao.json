@@ -1,0 +1,150 @@
+{
+  "siteConfigHq": {
+    "siteName": "示例子站",
+    "siteTagline": "政务风格子站示例",
+    "companyName": "示例子站运营主体占位",
+    "logo": "placeholder-logo.svg",
+    "logoAlt": "示例子站 LOGO 占位",
+    "ogImageDefault": "placeholder-og.png",
+    "ogImageDefaultAlt": "示例子站默认社交分享图占位",
+    "backLabel": "返回主站",
+    "backUrl": "/",
+    "formUrl": "#",
+    "formCtaLabel": "联系我们",
+    "footerLinks": [
+      { "label": "子站首页", "url": "/huaqiao" },
+      { "label": "主站", "url": "/" }
+    ],
+    "footerNoticeDefault": "子站页脚免责声明占位：内容仅供参考。"
+  },
+  "pages": [
+    {
+      "title": "子站首页",
+      "slug": "home",
+      "site": "hq",
+      "locale": "zh-Hans",
+      "published": true,
+      "navTitle": "子站首页",
+      "navOrder": 0,
+      "seo": {
+        "title": "示例子站｜政务皮肤门户示例",
+        "description": "示例子站首页 SEO 描述占位：演示 data-skin=gov 皮肤体系下的子站门户形态，新项目替换为真实子站介绍。"
+      },
+      "sections": [
+        {
+          "__component": "sections.hero",
+          "theme": "home",
+          "eyebrow": "示例子站定位",
+          "heading": "示例子站主标题<br /><em>示例渐变副题占位</em>",
+          "lead": "示例子站导语占位：一段概括子站定位与服务对象的引导文案。",
+          "actions": [
+            {
+              "label": "查看子站服务",
+              "type": "primary",
+              "url": "#services"
+            },
+            {
+              "label": "返回主站",
+              "type": "secondary",
+              "url": "/"
+            }
+          ],
+          "badges": [
+            { "text": "示例能力一" },
+            { "text": "示例能力二" },
+            { "text": "示例能力三" }
+          ]
+        },
+        {
+          "__component": "sections.signal-band",
+          "items": [
+            { "label": "示例要点一", "text": "占位说明一" },
+            { "label": "示例要点二", "text": "占位说明二" },
+            { "label": "示例要点三", "text": "占位说明三" }
+          ]
+        },
+        {
+          "__component": "sections.card-grid",
+          "theme": "default",
+          "layout": "benefit",
+          "columns": "3",
+          "anchor": "services",
+          "head": {
+            "eyebrow": "EXAMPLE SERVICES",
+            "heading": "子站示例服务卡片",
+            "lead": "示例导语占位：说明子站提供的服务或栏目。"
+          },
+          "cards": [
+            {
+              "heading": "示例服务一",
+              "body": "示例服务说明占位：一句话说明服务内容。",
+              "footnote": "示例结果行占位"
+            },
+            {
+              "heading": "示例服务二",
+              "body": "示例服务说明占位：一句话说明服务内容。",
+              "footnote": "示例结果行占位"
+            },
+            {
+              "heading": "示例服务三",
+              "body": "示例服务说明占位：一句话说明服务内容。",
+              "footnote": "示例结果行占位"
+            }
+          ]
+        },
+        {
+          "__component": "sections.split-media",
+          "theme": "tint",
+          "head": {
+            "eyebrow": "EXAMPLE COMPLIANCE",
+            "heading": "示例合规分栏标题",
+            "lead": "示例导语占位：右侧 compliance 面板演示 term 词条清单。",
+            "align": "left"
+          },
+          "rightPanel": {
+            "kind": "compliance",
+            "eyebrow": "示例合规说明",
+            "title": "示例合规卡",
+            "checks": {
+              "style": "check",
+              "items": [
+                { "term": "示例词条一", "text": "词条说明占位一" },
+                { "term": "示例词条二", "text": "词条说明占位二" },
+                { "term": "示例词条三", "text": "词条说明占位三" }
+              ]
+            },
+            "caption": "合规脚注占位：一句话说明适用范围。"
+          }
+        },
+        {
+          "__component": "sections.split-media",
+          "theme": "default",
+          "head": {
+            "eyebrow": "EXAMPLE PANEL",
+            "heading": "示例键值分栏标题",
+            "lead": "示例导语占位：右侧 panel 面板演示 kvRows 键值行。",
+            "align": "left"
+          },
+          "rightPanel": {
+            "kind": "panel",
+            "title": "示例键值面板",
+            "kvRows": [
+              { "key": "示例键一", "value": "示例值占位一" },
+              { "key": "示例键二", "value": "示例值占位二" },
+              { "key": "示例键三", "value": "示例值占位三" }
+            ]
+          }
+        },
+        {
+          "__component": "sections.cta-band",
+          "eyebrow": "EXAMPLE CTA",
+          "heading": "子站行动号召标题占位",
+          "text": "示例说明占位：子站 CTA 默认跳转 site-config-hq 的 formUrl。",
+          "buttons": [
+            { "label": "联系我们", "type": "primary" }
+          ]
+        }
+      ]
+    }
+  ]
+}

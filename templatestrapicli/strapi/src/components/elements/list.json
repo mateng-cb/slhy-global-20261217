@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_elements_lists",
+  "info": {
+    "displayName": "要点列表"
+  },
+  "options": {},
+  "attributes": {
+    "style": {
+      "type": "enumeration",
+      "enum": [
+        "plain",
+        "diamond",
+        "numbered",
+        "check",
+        "cards"
+      ],
+      "default": "plain"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.term-item"
+    }
+  }
+}

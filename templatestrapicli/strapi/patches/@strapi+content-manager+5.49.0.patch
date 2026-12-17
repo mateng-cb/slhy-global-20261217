@@ -1,0 +1,46 @@
+diff --git a/node_modules/@strapi/content-manager/dist/admin/components/LeftMenu.js b/node_modules/@strapi/content-manager/dist/admin/components/LeftMenu.js
+index b2294dc..cbdcbc3 100644
+--- a/node_modules/@strapi/content-manager/dist/admin/components/LeftMenu.js
++++ b/node_modules/@strapi/content-manager/dist/admin/components/LeftMenu.js
+@@ -66,8 +66,16 @@ const LeftMenu = ({ isFullPage = false })=>{
+                 links: section.links/**
+            * Filter by the search value
+            */ .filter((link)=>contains(link.title, search.trim()))/**
+-           * Sort correctly using the language
+-           */ .sort((a, b)=>formatter.compare(a.title, b.title))/**
++           * Prefer custom numeric menuOrder (from admin app hook); fall back to locale title sort.
++           * template patch: allows Collection Types sidebar custom order.
++           */ .sort((a, b)=>{
++                    const aOrder = typeof a.menuOrder === 'number' ? a.menuOrder : Number.POSITIVE_INFINITY;
++                    const bOrder = typeof b.menuOrder === 'number' ? b.menuOrder : Number.POSITIVE_INFINITY;
++                    if (aOrder !== bOrder) {
++                        return aOrder - bOrder;
++                    }
++                    return formatter.compare(a.title, b.title);
++                })/**
+            * Apply the formated strings to the links from react-intl
+            */ .map((link)=>{
+                     return {
+diff --git a/node_modules/@strapi/content-manager/dist/admin/components/LeftMenu.mjs b/node_modules/@strapi/content-manager/dist/admin/components/LeftMenu.mjs
+index 4d3871e..3bda6b0 100644
+--- a/node_modules/@strapi/content-manager/dist/admin/components/LeftMenu.mjs
++++ b/node_modules/@strapi/content-manager/dist/admin/components/LeftMenu.mjs
+@@ -44,8 +44,16 @@ const LeftMenu = ({ isFullPage = false })=>{
+                 links: section.links/**
+            * Filter by the search value
+            */ .filter((link)=>contains(link.title, search.trim()))/**
+-           * Sort correctly using the language
+-           */ .sort((a, b)=>formatter.compare(a.title, b.title))/**
++           * Prefer custom numeric menuOrder (from admin app hook); fall back to locale title sort.
++           * template patch: allows Collection Types sidebar custom order.
++           */ .sort((a, b)=>{
++                    const aOrder = typeof a.menuOrder === 'number' ? a.menuOrder : Number.POSITIVE_INFINITY;
++                    const bOrder = typeof b.menuOrder === 'number' ? b.menuOrder : Number.POSITIVE_INFINITY;
++                    if (aOrder !== bOrder) {
++                        return aOrder - bOrder;
++                    }
++                    return formatter.compare(a.title, b.title);
++                })/**
+            * Apply the formated strings to the links from react-intl
+            */ .map((link)=>{
+                     return {

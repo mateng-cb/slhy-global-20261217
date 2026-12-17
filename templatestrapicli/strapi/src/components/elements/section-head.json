@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_elements_section_heads",
+  "info": {
+    "displayName": "区块标题"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "lead": {
+      "type": "text"
+    },
+    "align": {
+      "type": "enumeration",
+      "enum": ["center", "left"],
+      "default": "center"
+    }
+  }
+}

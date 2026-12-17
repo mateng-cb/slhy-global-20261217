@@ -1,0 +1,54 @@
+{
+  "collectionName": "components_sections_card_grids",
+  "info": {
+    "displayName": "卡片网格",
+    "description": "卡片阵列区块：三列 feature 卡 / 四列能力卡等，卡片序号由前端按布局渲染（不入库）"
+  },
+  "options": {},
+  "attributes": {
+    "head": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.section-head"
+    },
+    "cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.card"
+    },
+    "theme": {
+      "type": "enumeration",
+      "enum": ["default", "tint", "navy"],
+      "default": "default"
+    },
+    "layout": {
+      "type": "enumeration",
+      "enum": [
+        "grid",
+        "detail",
+        "layer",
+        "deliverable",
+        "numbered",
+        "row",
+        "research",
+        "benefit",
+        "catalog",
+        "partner"
+      ],
+      "default": "grid"
+    },
+    "columns": {
+      "type": "enumeration",
+      "enum": ["auto", "3", "4"],
+      "default": "auto"
+    },
+    "anchor": {
+      "type": "string"
+    },
+    "footerAction": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.action"
+    }
+  }
+}

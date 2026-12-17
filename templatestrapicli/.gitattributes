@@ -1,0 +1,6 @@
+# 10 号工单：部署资产在 Linux（ECS/容器）运行，强制 LF——
+# bash shebang、cron 定义、Dockerfile、nginx conf 带 CRLF 会直接执行失败
+*.sh text eol=lf
+*.cron text eol=lf
+Dockerfile* text eol=lf
+deploy/** text eol=lf

@@ -1,0 +1,61 @@
+############################
+# OS
+############################
+.DS_Store
+Thumbs.db
+
+############################
+# Dependencies & build
+############################
+node_modules/
+build/
+dist/
+.cache/
+.strapi/
+.specstory/
+
+############################
+# Env & local data
+############################
+# 环境文件一律不入库（模板约定）；仅 example 随仓分发
+.env
+.env.*
+!.env.example
+
+# 本地临时目录（导入封面缓存、Excel 调试文件、sqlite 等），禁止提交
+.tmp/
+
+# content-seed 用 full-access API token（bootstrap 自动创建），禁止提交
+.seed-token
+
+# web 预览草稿取数用 read-only API token（bootstrap 自动创建），禁止提交
+.preview-token
+
+# 生产导出的 SQL 勿提交仓库
+data/legacy/*.sql
+
+*.db-journal
+
+############################
+# Logs & coverage
+############################
+*.log
+npm-debug.log*
+coverage/
+
+############################
+# IDE
+############################
+.idea/
+.vscode/
+*.swp
+
+# Test-server credentials and deployment metadata (never commit)
+docs/release/**/.env
+docs/release/**/id_rsa*
+
+# 运营经媒体库上传的运行时媒体产物（upload folder），不入库；仅留空目录占位
+# （缺目录时 upload provider 初始化即失败）；环境间同步走 Strapi transfer/export
+# 或对象存储，勿 git 提交
+public/uploads/*
+!public/uploads/.gitkeep

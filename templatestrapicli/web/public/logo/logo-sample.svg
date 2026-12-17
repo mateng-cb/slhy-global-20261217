@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="52" viewBox="0 0 200 52" role="img" aria-label="示例站点 LOGO 占位">
+  <!-- 脚手架占位 logo：新项目替换为自己的品牌 logo（同名或改引用处见 README） -->
+  <rect x="1" y="1" width="38" height="50" rx="8" fill="#33506e"/>
+  <circle cx="20" cy="20" r="8" fill="#7fa3d4"/>
+  <rect x="12" y="32" width="16" height="4" rx="2" fill="#7fa3d4"/>
+  <text x="50" y="24" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#1e293b">示例站点</text>
+  <text x="50" y="42" font-family="Arial,sans-serif" font-size="11" letter-spacing="2" fill="#64748b">SAMPLE SITE</text>
+</svg>

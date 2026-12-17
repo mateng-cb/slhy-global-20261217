@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_shared_footer_links",
+  "info": {
+    "displayName": "页脚链接",
+    "description": "全局件配置用链接项（site-config 页脚链接组），非内容区块元素。url 可空：空值渲染为纯文本占位项（08 号：v0.3 快速入口的「客户入口（即将开放）」）"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "required": false
+    }
+  }
+}

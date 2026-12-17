@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- 脚手架占位 favicon：新项目替换为自己的品牌图标 -->
+  <rect width="64" height="64" rx="14" fill="#33506e"/>
+  <circle cx="32" cy="26" r="10" fill="#7fa3d4"/>
+  <rect x="22" y="42" width="20" height="5" rx="2.5" fill="#7fa3d4"/>
+</svg>

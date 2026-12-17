@@ -1,0 +1,451 @@
+{
+  "siteConfigMain": {
+    "siteName": "示例站点",
+    "siteTagline": "示例站点副标题占位",
+    "ogImageDefault": "placeholder-og.png",
+    "ogImageDefaultAlt": "示例站点默认社交分享图占位",
+    "formUrl": "#",
+    "formCtaLabel": "联系我们",
+    "footerTagline": "页脚标语占位：一句话说明站点价值。",
+    "contactEmails": [
+      { "email": "contact@example.com" }
+    ],
+    "footerLinks": [
+      { "label": "示例栏目页", "url": "/about" },
+      { "label": "示例新闻", "url": "/news/example-news" },
+      { "label": "示例占位项（无链接）", "url": "" }
+    ],
+    "companyName": "示例网络科技有限公司",
+    "icpBeian": "示例ICP备00000000号-0",
+    "footerNoticeDefault": "页脚免责声明占位：内容仅供参考。"
+  },
+  "pages": [
+    {
+      "title": "首页",
+      "slug": "home",
+      "site": "main",
+      "locale": "zh-Hans",
+      "published": true,
+      "navTitle": "首页",
+      "navOrder": 0,
+      "ctaLabel": "联系我们",
+      "ctaUrl": "#contact",
+      "seo": {
+        "title": "示例站点｜动态区块 CMS 脚手架",
+        "description": "示例首页 SEO 描述占位：一段 80-120 字的站点摘要文案，说明站点定位、服务对象与核心内容，新项目替换为真实介绍。"
+      },
+      "sections": [
+        {
+          "__component": "sections.hero",
+          "eyebrow": "示例平台定位",
+          "heading": "示例主标题占位<br /><em>示例渐变副题占位</em>",
+          "lead": "示例导语占位：一段概括站点定位与目标受众的引导文案，说明平台提供哪些示例能力。",
+          "detail": "示例补充说明占位：对导语的进一步展开，交代服务方式、适用场景或背景信息。",
+          "actions": [
+            {
+              "label": "查看示例栏目",
+              "type": "primary",
+              "url": "/about"
+            },
+            {
+              "label": "前往子站示例",
+              "type": "secondary",
+              "url": "/huaqiao"
+            }
+          ],
+          "badges": [
+            { "text": "示例能力一" },
+            { "text": "示例能力二" },
+            { "text": "示例能力三" },
+            { "text": "示例能力四" }
+          ],
+          "rightPanel": {
+            "kind": "imageCard",
+            "image": "placeholder-panel.svg",
+            "imageAlt": "示例配图占位",
+            "title": "示例图卡标题",
+            "caption": "示例图注 · 占位说明文字"
+          }
+        },
+        {
+          "__component": "sections.signal-band",
+          "items": [
+            { "label": "示例指标一", "text": "占位说明一" },
+            { "label": "示例指标二", "text": "占位说明二" },
+            { "label": "示例指标三", "text": "占位说明三" },
+            { "label": "示例指标四", "text": "占位说明四" }
+          ]
+        },
+        {
+          "__component": "sections.card-grid",
+          "theme": "default",
+          "layout": "grid",
+          "columns": "3",
+          "head": {
+            "eyebrow": "EXAMPLE GRID",
+            "heading": "示例卡片网格标题",
+            "lead": "示例分组导语占位：说明下方卡片承载的内容类型。",
+            "align": "center"
+          },
+          "cards": [
+            {
+              "heading": "示例卡片一",
+              "body": "示例卡片正文占位：一到两句话说明该项能力或内容。",
+              "link": "/about",
+              "ctaText": "查看示例 →"
+            },
+            {
+              "heading": "示例卡片二",
+              "body": "示例卡片正文占位：一到两句话说明该项能力或内容。",
+              "link": "/news/example-news",
+              "ctaText": "查看新闻 →"
+            },
+            {
+              "heading": "示例卡片三",
+              "body": "示例卡片正文占位：一到两句话说明该项能力或内容。",
+              "link": "/huaqiao",
+              "ctaText": "前往子站 →"
+            }
+          ]
+        },
+        {
+          "__component": "sections.process-flow",
+          "orientation": "horizontal",
+          "head": {
+            "eyebrow": "EXAMPLE PROCESS",
+            "heading": "示例流程标题",
+            "lead": "示例流程导语占位：说明以下步骤展示的方法或服务阶段。",
+            "align": "center"
+          },
+          "steps": [
+            {
+              "heading": "示例步骤一",
+              "body": "示例步骤说明占位：本阶段完成的事项与产出。",
+              "footnote": "产出：示例成果一"
+            },
+            {
+              "heading": "示例步骤二",
+              "body": "示例步骤说明占位：本阶段完成的事项与产出。",
+              "footnote": "产出：示例成果二"
+            },
+            {
+              "heading": "示例步骤三",
+              "body": "示例步骤说明占位：本阶段完成的事项与产出。",
+              "footnote": "产出：示例成果三"
+            },
+            {
+              "heading": "示例步骤四",
+              "body": "示例步骤说明占位：本阶段完成的事项与产出。",
+              "footnote": "产出：示例成果四"
+            },
+            {
+              "heading": "示例步骤五",
+              "body": "示例步骤说明占位：本阶段完成的事项与产出。",
+              "footnote": "产出：示例成果五"
+            }
+          ]
+        },
+        {
+          "__component": "sections.split-media",
+          "theme": "tint",
+          "head": {
+            "eyebrow": "EXAMPLE SPLIT",
+            "heading": "示例分栏标题\n第二行占位",
+            "lead": "示例分栏导语占位：说明左侧内容与右侧卡片的组合语义。",
+            "align": "left"
+          },
+          "actions": [
+            {
+              "label": "进入子站示例",
+              "type": "primary",
+              "url": "/huaqiao"
+            },
+            {
+              "label": "查看示例栏目",
+              "type": "secondary",
+              "url": "/about"
+            }
+          ],
+          "checks": {
+            "style": "check",
+            "items": [
+              { "text": "示例分栏要点占位一" },
+              { "text": "示例分栏要点占位二" },
+              { "text": "示例分栏要点占位三" }
+            ]
+          },
+          "rightPanel": {
+            "kind": "govCard",
+            "eyebrow": "示例子站名称",
+            "title": "示例子站卡片",
+            "caption": "子站定位 · 能力一 · 能力二 · 能力三",
+            "checks": {
+              "style": "check",
+              "items": [
+                { "text": "示例要点占位一" },
+                { "text": "示例要点占位二" },
+                { "text": "示例要点占位三" },
+                { "text": "示例要点占位四" }
+              ]
+            }
+          }
+        },
+        {
+          "__component": "sections.stat-strip",
+          "stats": [
+            { "value": "100+", "label": "示例指标一（占位）" },
+            { "value": "50 万", "label": "示例指标二（占位）" },
+            { "value": "30 城", "label": "示例指标三（占位）" },
+            { "value": "99.9%", "label": "示例指标四（占位）" }
+          ]
+        },
+        {
+          "__component": "sections.logo-wall",
+          "groups": [
+            {
+              "label": "EXAMPLE ALLIANCE 01",
+              "title": "示例伙伴组一",
+              "summary": "示例组简介占位：一句话说明该组伙伴的合作方向。",
+              "logos": [
+                { "name": "示例伙伴甲" },
+                { "name": "示例伙伴乙" },
+                { "name": "示例伙伴丙" }
+              ]
+            },
+            {
+              "label": "EXAMPLE ALLIANCE 02",
+              "title": "示例伙伴组二",
+              "summary": "示例组简介占位：一句话说明该组伙伴的合作方向。",
+              "logos": [
+                { "name": "示例伙伴丁" },
+                { "name": "示例伙伴戊" },
+                { "name": "示例伙伴己" }
+              ]
+            },
+            {
+              "label": "EXAMPLE ALLIANCE 03",
+              "title": "示例伙伴组三",
+              "summary": "示例组简介占位：一句话说明该组伙伴的合作方向。",
+              "logos": [
+                { "name": "示例伙伴庚" },
+                { "name": "示例伙伴辛" },
+                { "name": "示例伙伴壬" }
+              ]
+            },
+            {
+              "label": "EXAMPLE ALLIANCE 04",
+              "title": "示例伙伴组四",
+              "logos": [
+                { "name": "示例伙伴子" },
+                { "name": "示例伙伴丑" },
+                { "name": "示例伙伴寅" }
+              ]
+            }
+          ]
+        },
+        {
+          "__component": "sections.content-grid",
+          "kind": "insight",
+          "linkCards": true,
+          "featured": false,
+          "head": {
+            "eyebrow": "EXAMPLE CONTENT",
+            "heading": "示例内容网格标题",
+            "lead": "示例内容导语占位：说明以下内容卡承载的文章、资料或动态类型。",
+            "align": "left"
+          },
+          "cards": [
+            {
+              "tag": "EXAMPLE",
+              "heading": "示例内容卡一",
+              "body": "示例内容卡摘要占位：一句话概括该内容主题。",
+              "link": "/news/example-news",
+              "ctaText": "查看详情 →"
+            },
+            {
+              "tag": "SAMPLE",
+              "heading": "示例内容卡二",
+              "body": "示例内容卡摘要占位：一句话概括该内容主题。",
+              "link": "/whitepaper",
+              "ctaText": "查看专题页 →"
+            },
+            {
+              "tag": "DEMO",
+              "heading": "示例内容卡三",
+              "body": "示例内容卡摘要占位：一句话概括该内容主题。",
+              "link": "/about",
+              "ctaText": "查看更多 →"
+            }
+          ]
+        },
+        {
+          "__component": "sections.cta-band",
+          "anchor": "contact",
+          "eyebrow": "EXAMPLE CTA",
+          "heading": "示例行动号召标题占位",
+          "text": "示例行动号召说明占位：一句话说明点击按钮后的动作。",
+          "buttons": [
+            { "label": "联系我们", "type": "primary" }
+          ],
+          "tip": "示例提示占位：按钮默认跳转 site-config-main 的 formUrl。"
+        }
+      ]
+    },
+    {
+      "title": "示例栏目页",
+      "slug": "about",
+      "site": "main",
+      "locale": "zh-Hans",
+      "published": true,
+      "navTitle": "示例栏目",
+      "navOrder": 1,
+      "ctaLabel": "联系我们",
+      "ctaUrl": "#contact",
+      "seo": {
+        "title": "示例栏目页｜示例站点",
+        "description": "示例栏目页 SEO 描述占位：主站一级动态路由 [slug] 的示例页面，演示 content 形态 hero 与详情卡片布局。"
+      },
+      "sections": [
+        {
+          "__component": "sections.hero",
+          "theme": "content",
+          "eyebrow": "示例栏目",
+          "heading": "示例栏目页主标题",
+          "lead": "示例栏目页导语占位：说明本栏目承载的内容类型与组织方式。",
+          "detail": "示例栏目页补充说明占位：交代栏目内容的服务对象与更新方式。",
+          "actions": [
+            {
+              "label": "返回首页",
+              "type": "secondary",
+              "url": "/"
+            }
+          ],
+          "rightPanel": {
+            "kind": "showcase",
+            "image": "placeholder-panel.svg",
+            "imageAlt": "示例栏目配图占位"
+          }
+        },
+        {
+          "__component": "sections.card-grid",
+          "theme": "default",
+          "layout": "detail",
+          "columns": "auto",
+          "head": {
+            "eyebrow": "EXAMPLE DETAIL",
+            "heading": "示例详情卡片组标题"
+          },
+          "cards": [
+            {
+              "label": "EXAMPLE 01",
+              "heading": "示例详情卡一",
+              "body": "示例详情卡正文占位：说明该条目的内容范围与适用场景。",
+              "list": {
+                "style": "check",
+                "items": [
+                  { "text": "示例清单要点占位一" },
+                  { "text": "示例清单要点占位二" },
+                  { "text": "示例清单要点占位三" }
+                ]
+              }
+            },
+            {
+              "label": "EXAMPLE 02",
+              "heading": "示例详情卡二",
+              "body": "示例详情卡正文占位：说明该条目的内容范围与适用场景。"
+            },
+            {
+              "label": "EXAMPLE 03",
+              "heading": "示例详情卡三",
+              "body": "示例详情卡正文占位：说明该条目的内容范围与适用场景。"
+            }
+          ]
+        },
+        {
+          "__component": "sections.card-grid",
+          "theme": "navy",
+          "layout": "research",
+          "columns": "auto",
+          "head": {
+            "eyebrow": "EXAMPLE RESEARCH",
+            "heading": "示例研究方向组标题",
+            "lead": "示例导语占位：图标（icon 媒体字段）与序号由前端渲染。",
+            "align": "left"
+          },
+          "cards": [
+            {
+              "heading": "示例方向卡一",
+              "body": "示例方向说明占位：一句话概括该方向的内容范围。",
+              "icon": "placeholder-icon.svg",
+              "iconAlt": "示例方向图标占位一"
+            },
+            {
+              "heading": "示例方向卡二",
+              "body": "示例方向说明占位：一句话概括该方向的内容范围。",
+              "icon": "placeholder-icon.svg",
+              "iconAlt": "示例方向图标占位二"
+            }
+          ]
+        },
+        {
+          "__component": "sections.split-media",
+          "theme": "dark",
+          "head": {
+            "eyebrow": "EXAMPLE SCREEN",
+            "heading": "示例深色分栏标题",
+            "lead": "示例导语占位：右侧 screen 面板演示 miniItems 应用格。",
+            "align": "left"
+          },
+          "rightPanel": {
+            "kind": "screen",
+            "title": "示例应用面板",
+            "caption": "占位说明 · 一行",
+            "miniItems": [
+              { "label": "示例应用一", "text": "占位说明一" },
+              { "label": "示例应用二", "text": "占位说明二" },
+              { "label": "示例应用三", "text": "占位说明三" }
+            ]
+          }
+        },
+        {
+          "__component": "sections.solution-list",
+          "head": {
+            "eyebrow": "EXAMPLE SOLUTIONS",
+            "heading": "示例解决方案列表标题",
+            "lead": "示例导语占位：折叠卡为原生 details/summary，禁用 JS 也可开合。",
+            "align": "center"
+          },
+          "solutions": [
+            {
+              "title": "示例解决方案一",
+              "summary": "示例方案摘要占位：一句话概括方案定位与适用场景。",
+              "logo": "placeholder-logo.svg",
+              "logoAlt": "示例方案一 Logo 占位",
+              "cover": "placeholder-cover.png",
+              "coverAlt": "示例方案一封面占位",
+              "body": "<p>示例方案正文占位：展开后的详情段落，支持富文本 HTML。</p><ul><li>示例要点一</li><li>示例要点二</li></ul>"
+            },
+            {
+              "title": "示例解决方案二",
+              "summary": "示例方案摘要占位：logo 留空时以文字名渲染占位方块。",
+              "cover": "placeholder-panel.svg",
+              "coverAlt": "示例方案二封面占位",
+              "body": "<p>示例方案正文占位：第二条演示 logo 缺省的文字形态。</p>"
+            }
+          ]
+        },
+        {
+          "__component": "sections.cta-band",
+          "anchor": "contact",
+          "eyebrow": "EXAMPLE CTA",
+          "heading": "示例栏目页行动号召占位",
+          "text": "示例说明占位：formUrlOverride 可覆盖 site-config 默认跳转地址。",
+          "buttons": [
+            { "label": "联系我们", "type": "primary" }
+          ],
+          "formUrlOverride": "#"
+        }
+      ]
+    }
+  ]
+}

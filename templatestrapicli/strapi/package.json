@@ -1,0 +1,65 @@
+{
+  "name": "strapi-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Example Strapi CMS backend — scaffold template with SSO (OIDC + Logto portal-auth)",
+  "scripts": {
+    "build": "strapi build",
+    "console": "strapi console",
+    "deploy": "strapi deploy",
+    "dev": "strapi develop",
+    "develop": "strapi develop",
+    "start": "strapi start",
+    "strapi": "strapi",
+    "upgrade": "npx @strapi/upgrade latest",
+    "upgrade:dry": "npx @strapi/upgrade latest --dry",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down",
+    "setup": "node scripts/check-db.js",
+    "setup:sqlite": "node scripts/check-sqlite.js",
+    "postinstall": "patch-package",
+    "test:portal-auth": "tsx --test src/server/portal-auth/__tests__/*.test.ts"
+  },
+  "dependencies": {
+    "@strapi/plugin-cloud": "5.49.0",
+    "@strapi/plugin-users-permissions": "5.49.0",
+    "@strapi/provider-upload-aws-s3": "^5.49.0",
+    "@strapi/strapi": "5.49.0",
+    "fs-extra": "^10.0.0",
+    "mime-types": "^2.1.27",
+    "mysql2": "^3.22.5",
+    "patch-package": "^8.0.1",
+    "pg": "^8.13.1",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.0.0",
+    "sharp": "0.33.5",
+    "strapi-plugin-oidc": "^1.10.9",
+    "styled-components": "^6.0.0"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "12.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "tsx": "^4.23.13",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20.0.0 <=22.x.x",
+    "npm": ">=6.0.0"
+  },
+  "overrides": {
+    "sharp": "0.33.5",
+    "strapi-plugin-oidc": {
+      "jose": "5.9.6"
+    },
+    "jose": "5.9.6"
+  },
+  "strapi": {
+    "uuid": "4397f42b-4dd9-4e25-96c4-bbbebae3f14d",
+    "installId": "b1b673252c861b8620251589fdfd81d57ca73fa9c5c75811821b7e9d6345d2359"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "news": [
+    {
+      "title": "示例新闻标题占位",
+      "slug": "example-news",
+      "cover": "placeholder-cover.png",
+      "coverAlt": "示例新闻封面图占位",
+      "excerpt": "示例新闻摘要占位：一句话概括正文内容，列表页与详情页共用。",
+      "body": "<h2>示例小节标题占位</h2><p>示例正文段落占位：这里是站内态新闻（externalUrl 留空）的正文示例，RichText 字段支持标题、段落与列表等富文本结构。</p><ul><li>示例要点占位一</li><li>示例要点占位二</li></ul><p>第二段示例正文占位：新项目替换为真实新闻内容。</p>",
+      "category": "coverage",
+      "externalUrl": "",
+      "displayDate": "2026 年 9 月 1 日",
+      "publishDate": "2026-09-01T10:00:00.000Z"
+    }
+  ]
+}

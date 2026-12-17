@@ -1,0 +1,36 @@
+# 依赖与 build 单独装，不阻塞 up（见 docker/entrypoint.sh）
+# 首次: docker compose run --rm strapi npm ci --include=dev
+#       docker compose run --rm strapi npm run build
+# 发版（无 git：本机 rsync/scp 覆盖代码后）:
+#       docker compose run --rm strapi npm ci --include=dev
+#       docker compose run --rm strapi npm run build
+#       docker compose restart strapi
+
+#  && docker compose up -d
+
+services:
+  strapi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: example-strapi:runtime
+    container_name: example-strapi
+    restart: unless-stopped
+
+    volumes:
+      - ./:/srv/app
+      - example_strapi_node_modules:/srv/app/node_modules
+
+    ports:
+      - "1337:1337"
+
+    env_file:
+      - .env
+
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 1337
+
+volumes:
+  example_strapi_node_modules:

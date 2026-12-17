@@ -1,0 +1,85 @@
+{
+  "collectionName": "components_elements_media_panels",
+  "info": {
+    "displayName": "媒体面板"
+  },
+  "options": {},
+  "attributes": {
+    "kind": {
+      "type": "enumeration",
+      "enum": [
+        "image",
+        "imageCard",
+        "carousel",
+        "showcase",
+        "govCard",
+        "eventCard",
+        "screen",
+        "cover",
+        "panel",
+        "compliance"
+      ],
+      "default": "image",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "slides": {
+      "type": "component",
+      "repeatable": true,
+      "max": 5,
+      "component": "elements.slide"
+    },
+    "interval": {
+      "type": "enumeration",
+      "enum": [
+        "2000",
+        "3000",
+        "4000",
+        "5000",
+        "6000",
+        "8000"
+      ],
+      "default": "3000"
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "caption": {
+      "type": "text"
+    },
+    "kvRows": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.kv-row"
+    },
+    "miniItems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.meta-row"
+    },
+    "checks": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.list"
+    },
+    "link": {
+      "type": "string"
+    },
+    "ctaText": {
+      "type": "string"
+    },
+    "linkPrimary": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

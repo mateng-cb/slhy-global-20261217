@@ -1,0 +1,65 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_config_mains",
+  "info": {
+    "singularName": "site-config-main",
+    "pluralName": "site-config-mains",
+    "displayName": "全局配置-主站",
+    "description": "主站站点级配置（08 号工单扩 nav CTA / 页脚链接组 / 邮箱 / 备案 / 免责默认）"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "siteName": {
+      "type": "string",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "siteTagline": {
+      "type": "string",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "formUrl": {
+      "type": "string"
+    },
+    "ogImageDefault": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "formCtaLabel": {
+      "type": "string",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "footerTagline": {
+      "type": "string",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "contactEmails": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.contact-email"
+    },
+    "footerLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.footer-link"
+    },
+    "companyName": {
+      "type": "string",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "icpBeian": {
+      "type": "string"
+    },
+    "footerNoticeDefault": {
+      "type": "text",
+      "pluginOptions": { "i18n": { "localized": true } }
+    }
+  }
+}

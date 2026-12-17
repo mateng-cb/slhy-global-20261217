@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_sections_stat_strips",
+  "info": {
+    "displayName": "数字指标条",
+    "description": "大数字指标条（value 含单位/加号，如「30+」「100E」）；序号与格式由前端按皮肤渲染"
+  },
+  "options": {},
+  "attributes": {
+    "head": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.section-head"
+    },
+    "stats": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.stat-item"
+    }
+  }
+}

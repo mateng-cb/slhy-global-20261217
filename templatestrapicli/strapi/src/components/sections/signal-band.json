@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_sections_signal_bands",
+  "info": {
+    "displayName": "信号条带",
+    "description": "深色紧排条带（战略/平台/资源类四格标语），无标题结构，仅信号格"
+  },
+  "options": {},
+  "attributes": {
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.meta-row"
+    }
+  }
+}

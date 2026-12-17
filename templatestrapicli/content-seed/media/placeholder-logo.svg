@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="56" viewBox="0 0 220 56" role="img" aria-label="示例子站 LOGO 占位">
+  <!-- 脚手架占位子站 logo（site-config-hq.logo 示例引用）：新项目替换 -->
+  <rect x="1" y="1" width="42" height="54" rx="8" fill="#0d315d"/>
+  <path d="M12 38 l8 -14 6 9 8 -16 8 21 z" fill="#c9a458"/>
+  <text x="52" y="26" font-family="'Songti SC','SimSun',serif" font-size="19" font-weight="700" fill="#13243b">示例子站</text>
+  <text x="52" y="45" font-family="Arial,sans-serif" font-size="10" letter-spacing="2" fill="#66758a">SAMPLE SUBSITE</text>
+</svg>

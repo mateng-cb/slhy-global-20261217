@@ -1,0 +1,46 @@
+{
+  "kind": "collectionType",
+  "collectionName": "insight_entries",
+  "info": {
+    "singularName": "insight-entry",
+    "pluralName": "insight-entries",
+    "displayName": "洞察内容",
+    "description": "研究与洞察页内容列表（2.0 PRD 6.1）：白皮书/产业报告、市场研究、服务标准、测评认证四类，link 外链直跳新窗"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": ["whitepaper", "market", "standard", "certification"],
+      "default": "whitepaper"
+    },
+    "excerpt": {
+      "type": "text",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "link": {
+      "type": "string"
+    },
+    "publishDate": {
+      "type": "date",
+      "required": true
+    }
+  }
+}

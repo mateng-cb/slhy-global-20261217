@@ -1,0 +1,42 @@
+{
+  "collectionName": "components_elements_cards",
+  "info": {
+    "displayName": "卡片",
+    "description": "区块内最小内容单元：label 通用短标（区域名/图标字，序号不入库），footnote 承载交付/结论行"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "tag": {
+      "type": "string"
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "text"
+    },
+    "list": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.list"
+    },
+    "link": {
+      "type": "string"
+    },
+    "ctaText": {
+      "type": "string"
+    },
+    "footnote": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "collectionName": "components_sections_cta_bands",
+  "info": {
+    "displayName": "行动号召条",
+    "description": "页尾转化条（id=contact 锚点）：按钮链接默认取全局表单 formUrl，按钮自身 url 留空；formUrlOverride 可覆写"
+  },
+  "options": {},
+  "attributes": {
+    "head": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.section-head"
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "heading": {
+      "type": "string"
+    },
+    "text": {
+      "type": "text"
+    },
+    "buttons": {
+      "type": "component",
+      "repeatable": true,
+      "min": 1,
+      "max": 2,
+      "component": "elements.action"
+    },
+    "tip": {
+      "type": "string"
+    },
+    "formUrlOverride": {
+      "type": "string"
+    },
+    "anchor": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_elements_actions",
+  "info": {
+    "displayName": "行动按钮"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": ["primary", "secondary", "outline"],
+      "default": "primary"
+    },
+    "url": {
+      "type": "string",
+      "required": false
+    }
+  }
+}

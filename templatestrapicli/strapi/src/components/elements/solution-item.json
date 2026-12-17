@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_elements_solution_items",
+  "info": {
+    "displayName": "解决方案项",
+    "description": "折叠卡单条：logo 空时前台渲染方案名文字；cover 收起态右侧缩略；body 展开态图文"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "summary": {
+      "type": "text",
+      "maxLength": 150
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "cover": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "body": {
+      "type": "richtext"
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "landingPages": [
+    {
+      "title": "示例专题落地页",
+      "slug": "whitepaper",
+      "site": "main",
+      "locale": "zh-Hans",
+      "published": true,
+      "navSimple": true,
+      "navLinks": [
+        { "label": "示例锚点一", "url": "#overview" },
+        { "label": "示例锚点二", "url": "#cta" }
+      ],
+      "ctaLabel": "获取示例资料",
+      "ctaUrl": "#",
+      "disclaimer": "示例免责声明占位：© 2026 示例站点 · 内容仅供参考",
+      "seo": {
+        "title": "示例专题落地页｜示例站点",
+        "description": "示例专题落地页 SEO 描述占位：演示 landing-page 内容类型与极简 LandingChrome 导航形态，新项目替换为真实专题内容。"
+      },
+      "sections": [
+        {
+          "__component": "sections.hero",
+          "theme": "cover",
+          "eyebrow": "示例发布方占位",
+          "heading": "《示例专题标题（2026）》",
+          "lead": "示例专题副题占位",
+          "detail": "示例专题说明占位：一段概括该专题价值与适用读者的说明文字。",
+          "metaRows": [
+            { "label": "发布时间", "text": "2026 年 9 月" },
+            { "label": "适用对象", "text": "示例读者一 / 示例读者二" }
+          ],
+          "actions": [
+            { "label": "获取示例资料", "type": "primary", "url": "#" }
+          ],
+          "rightPanel": {
+            "kind": "cover",
+            "eyebrow": "EXAMPLE 2026",
+            "title": "示例专题\n资料封面",
+            "caption": "（2026）",
+            "kvRows": [
+              { "key": "示例出品方", "value": "示例站点" }
+            ]
+          }
+        },
+        {
+          "__component": "sections.stat-strip",
+          "stats": [
+            { "value": "100+", "label": "示例指标一（占位）" },
+            { "value": "50 万", "label": "示例指标二（占位）" },
+            { "value": "30 城", "label": "示例指标三（占位）" }
+          ]
+        },
+        {
+          "__component": "sections.card-grid",
+          "theme": "default",
+          "layout": "detail",
+          "columns": "auto",
+          "anchor": "overview",
+          "head": {
+            "eyebrow": "EXAMPLE CONTENTS",
+            "heading": "专题示例内容结构",
+            "lead": "示例导语占位：说明专题包含的章节或模块。"
+          },
+          "cards": [
+            {
+              "label": "CH.1",
+              "heading": "示例章节一",
+              "body": "示例章节说明占位：本章覆盖的主题范围。"
+            },
+            {
+              "label": "CH.2",
+              "heading": "示例章节二",
+              "body": "示例章节说明占位：本章覆盖的主题范围。"
+            },
+            {
+              "label": "CH.3",
+              "heading": "示例章节三",
+              "body": "示例章节说明占位：本章覆盖的主题范围。"
+            }
+          ]
+        },
+        {
+          "__component": "sections.cta-band",
+          "anchor": "cta",
+          "eyebrow": "EXAMPLE CTA",
+          "heading": "专题行动号召标题占位",
+          "text": "示例说明占位：landing 的 CTA 跳转页面级 ctaUrl。",
+          "tip": "示例提示占位：按钮默认跳转页面级 ctaUrl。",
+          "buttons": [
+            { "label": "获取示例资料", "type": "primary" },
+            { "label": "返回顶部", "type": "secondary", "url": "#top" }
+          ]
+        }
+      ]
+    }
+  ]
+}

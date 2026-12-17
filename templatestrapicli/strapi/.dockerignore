@@ -1,0 +1,13 @@
+# 10 号复审 Minor 7：strapi 镜像构建上下文瘦身（deploy 栈 build context 指向本仓）。
+# entrypoint 模式下镜像只 COPY docker/entrypoint.sh，排除项主要防上下文体积
+# 与敏感文件进 build 缓存（token 文件由 bootstrap 生成，绝不进镜像）。
+node_modules
+dist
+build
+.tmp
+.git
+.env
+.env.*
+.seed-token
+.preview-token
+*.log

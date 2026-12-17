@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_elements_logo_items",
+  "info": {
+    "displayName": "Logo 项",
+    "description": "生态伙伴单项：image 空时前台渲染公司名文字卡（正式 Logo 到位后后台上传替换，零代码）"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

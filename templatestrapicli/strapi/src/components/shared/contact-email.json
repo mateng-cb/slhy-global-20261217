@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_shared_contact_emails",
+  "info": {
+    "displayName": "联系邮箱",
+    "description": "主站页脚联系我们邮箱条目（site-config-main），渲染为 mailto 链接"
+  },
+  "options": {},
+  "attributes": {
+    "email": {
+      "type": "email",
+      "required": true
+    }
+  }
+}

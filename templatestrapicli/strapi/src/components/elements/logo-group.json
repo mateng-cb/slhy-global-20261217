@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_elements_logo_groups",
+  "info": {
+    "displayName": "Logo 分组",
+    "description": "生态伙伴一组：上方小字 + 主标题 + 组内 Logo 列表（3.3 设计稿四色卡口径）"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "text",
+      "maxLength": 100
+    },
+    "logos": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.logo-item"
+    }
+  }
+}

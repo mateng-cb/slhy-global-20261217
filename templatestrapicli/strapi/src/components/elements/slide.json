@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_elements_slides",
+  "info": {
+    "displayName": "轮播图",
+    "description": "carousel 面板单张轮播图（2.0 PRD 1.2/5.1）：image 建议传图，未传图条目前台自动过滤、不拦后台保存，caption 为图内/图下说明"
+  },
+  "options": {},
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "caption": {
+      "type": "string"
+    }
+  }
+}

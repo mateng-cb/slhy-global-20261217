@@ -1,0 +1,48 @@
+{
+  "collectionName": "components_sections_heroes",
+  "info": {
+    "displayName": "主视觉 Hero",
+    "description": "页面首屏：文案 + 行动按钮 + 信任徽标 + 右侧媒体面板；theme=cover 为白皮书封面变体（右栏配 media-panel kind=cover 的 CSS 书封）"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "heading": {
+      "type": "richtext"
+    },
+    "lead": {
+      "type": "text"
+    },
+    "detail": {
+      "type": "text"
+    },
+    "metaRows": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.meta-row"
+    },
+    "actions": {
+      "type": "component",
+      "repeatable": true,
+      "max": 2,
+      "component": "elements.action"
+    },
+    "badges": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.badge"
+    },
+    "rightPanel": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.media-panel"
+    },
+    "theme": {
+      "type": "enumeration",
+      "enum": ["home", "content", "cover"],
+      "default": "home"
+    }
+  }
+}

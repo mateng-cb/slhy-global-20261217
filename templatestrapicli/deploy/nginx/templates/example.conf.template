@@ -1,0 +1,114 @@
+# server 配置 envsubst 模板（渲染为 /etc/nginx/conf.d/example.conf）。
+# 301 映射机制：nginx 入口层完成，不占 Next 计算、不波及 ISR 缓存。
+# ${SITE_DOMAIN} 等由 compose environment 注入（deploy/.env）；
+# map 内为示例条目，新项目按自己的旧 URL 迁移需要增删。
+
+# $uri 为归一化路径（无查询串）：命中后 return 301 拼 $is_args$args 保留查询参数
+map $uri $canonical_redirect {
+    default                          "";
+
+    # ---- 页面级 301 示例（按新项目迁移需要增删；机制见下方注释） ----
+    /old-about.html                  /about;
+    /legacy-site/index.html          /;
+
+    # 规则级：首页规范形
+    /index.html                      /;
+}
+
+# ---- 80：ACME 挑战直通 + 全站 301 → https（规则级第 3 条）----
+server {
+    listen      80;
+    server_name ${SITE_DOMAIN} www.${SITE_DOMAIN} ${ADMIN_DOMAIN};
+
+    location ^~ /.well-known/acme-challenge/ {
+        root        /var/www/certbot;
+        default_type text/plain;
+    }
+
+    location / { return 301 https://$host$request_uri; }
+}
+
+# ---- 443 www → 裸域（规则级第 4 条；证书需含 www SAN，见 README）----
+server {
+    listen      443 ssl;
+    http2       on;
+    server_name www.${SITE_DOMAIN};
+
+    ssl_certificate     ${SSL_CERTIFICATE};
+    ssl_certificate_key ${SSL_CERTIFICATE_KEY};
+    ssl_protocols       TLSv1.2 TLSv1.3;
+
+    return 301 https://${SITE_DOMAIN}$request_uri;
+}
+
+# ---- 443 主域：301 兜底 + /uploads 反代 + proxy next ----
+server {
+    listen      443 ssl;
+    http2       on;
+    server_name ${SITE_DOMAIN};
+
+    ssl_certificate      ${SSL_CERTIFICATE};
+    ssl_certificate_key  ${SSL_CERTIFICATE_KEY};
+    ssl_protocols        TLSv1.2 TLSv1.3;
+    ssl_session_cache    shared:SSL:10m;
+    ssl_session_timeout  1d;
+
+    charset utf-8;
+
+    # Strapi 媒体同源兜底（主径 og:image 已走 admin 子域绝对 URL；此条覆盖
+    # 内容中相对 /uploads/ 引用的场景）
+    location ^~ /uploads/ {
+        proxy_pass http://strapi:1337;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location / {
+        # 1) 精确映射优先（页面级 + index 规范化；保留查询串）
+        if ($canonical_redirect) {
+            return 301 $canonical_redirect$is_args$args;
+        }
+        # 2) 规则级兜底：任意 *.html 去后缀（rewrite permanent 自动保留查询串）
+        rewrite ^/(.*)\.html$ /$1 permanent;
+
+        proxy_pass http://next:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade           $http_upgrade;
+        proxy_set_header Connection        "upgrade";
+        proxy_read_timeout                 60s;
+    }
+}
+
+# ---- 443 admin 子域：Strapi 反代（admin 面板 + API + uploads 公网可达）----
+# og:image 与 SSR 取数同用此域（STRAPI_URL），公网可抓与容器网回环一址两得
+server {
+    listen      443 ssl;
+    http2       on;
+    server_name ${ADMIN_DOMAIN};
+
+    ssl_certificate     ${SSL_CERTIFICATE};
+    ssl_certificate_key ${SSL_CERTIFICATE_KEY};
+    ssl_protocols       TLSv1.2 TLSv1.3;
+
+    # admin 后台上传媒体 + seed 批量上传余量（对方 nginx 先例 200m）
+    client_max_body_size 200m;
+
+    location / {
+        proxy_pass http://strapi:1337;
+        proxy_http_version 1.1;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade           $http_upgrade;
+        proxy_set_header Connection        "upgrade";
+        proxy_read_timeout                 300s;
+        proxy_send_timeout                 300s;
+    }
+}

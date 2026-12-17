@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_shared_kv_rows",
+  "info": {
+    "displayName": "键值行"
+  },
+  "options": {},
+  "attributes": {
+    "key": {
+      "type": "string",
+      "required": true
+    },
+    "value": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

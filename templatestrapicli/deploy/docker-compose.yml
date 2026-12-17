@@ -1,0 +1,128 @@
+# 10 号工单：华为云 ECS 单机部署栈（spec 部署段 06 号默认方案先行，确认后修订）
+# 四服务：nginx（唯一公网入口）→ next（web 前台）→ strapi（仅容器网）→ mysql（仅容器网）
+# 变量插值读同目录 .env（由 .env.example 复制生成；`:?` 缺值即报错防带占位上线）
+#
+# 前置与发版流程见 deploy/README.md（ECS runbook）。要点：
+# - 镜像不在服务器构建：本地/CI 构建推 SWR，ECS 上 `docker compose up --no-build`
+# - strapi 为 entrypoint 模式（镜像仅运行环境，代码 volume 挂入 + 容器内装依赖）：
+#   首次/发版需 `docker compose run --rm strapi npm ci --include=dev` + `npm run build`
+# - web 镜像 build 期执行 sitemap/robots 固化与静态页取数：构建时 Strapi 须可达
+
+name: template-cms
+
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    # 唯一公网入口：80（ACME + 301 → https）/ 443（301 map + 反代）
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      # 主配置（gzip/日志/charset 等 http 级设置）
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      # server 块 envsubst 模板：官方 entrypoint 按容器环境变量渲染到 conf.d/
+      - ./nginx/templates:/etc/nginx/templates:ro
+      # TLS 证书（runbook：ACME/购买证书放 deploy/certs/，路径在 .env 指定）
+      - ./certs:/etc/nginx/certs:ro
+      # ACME HTTP-01 webroot（certbot renew --webroot -w deploy/certbot-www 写入；
+      # 80 端口已放行 /.well-known/acme-challenge/ 直通）
+      - ./certbot-www:/var/www/certbot
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?deploy/.env 需 SITE_DOMAIN}
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN:?deploy/.env 需 ADMIN_DOMAIN}
+      SSL_CERTIFICATE: ${SSL_CERTIFICATE:?deploy/.env 需 SSL_CERTIFICATE}
+      SSL_CERTIFICATE_KEY: ${SSL_CERTIFICATE_KEY:?deploy/.env 需 SSL_CERTIFICATE_KEY}
+    depends_on:
+      - next
+      - strapi
+
+  next:
+    # web 前台（Next.js standalone）；context 为 web/，Dockerfile 在 deploy/
+    build:
+      context: ../web
+      dockerfile: ../deploy/web.Dockerfile
+      args:
+        # 09 号注记：SITE_URL/STRAPI_URL 必须 build 期可见（sitemap/robots 无
+        # 动态 API，build 期固化；静态页取数也发生在 build 期）
+        SITE_URL: ${SITE_URL:?deploy/.env 需 SITE_URL}
+        STRAPI_URL: ${STRAPI_URL:?deploy/.env 需 STRAPI_URL}
+    image: template-web:ecs
+    restart: unless-stopped
+    environment:
+      # 运行时取数/再生同值注入（ISR 请求期 fetch 走 STRAPI_URL=公网 admin 域，
+      # 经 nginx 回环进 strapi；og:image 绝对 URL 同源公网可抓）
+      SITE_URL: ${SITE_URL:?}
+      STRAPI_URL: ${STRAPI_URL:?}
+      # webhook Bearer 单一真相源：WEBHOOK_TOKEN（与 strapi 侧同值）
+      REVALIDATE_TOKEN: ${WEBHOOK_TOKEN:?deploy/.env 需 WEBHOOK_TOKEN}
+      # 07 号预览链路：容器内无 ../strapi/.preview-token 文件回退，env 必填
+      PREVIEW_SECRET: ${PREVIEW_SECRET:?deploy/.env 需 PREVIEW_SECRET}
+      STRAPI_PREVIEW_TOKEN: ${STRAPI_PREVIEW_TOKEN:?deploy/.env 需 STRAPI_PREVIEW_TOKEN}
+    volumes:
+      # ISR/Data 缓存持久化：容器重建不丢缓存（验收 6）
+      - next_cache:/app/.next/cache
+
+  strapi:
+    # strapi/（随本仓分发）：Dockerfile 为 entrypoint 模式
+    # （镜像仅运行环境，代码 volume 挂入 + 容器内装依赖）
+    build:
+      context: ../strapi
+    image: template-strapi:ecs
+    restart: unless-stopped
+    # 验收 3：无 ports 宿主映射，1337 仅容器网内（nginx/admin 反代与 next 直连）
+    expose:
+      - "1337"
+    volumes:
+      # 宿主 rsync 发布代码（ECS 上该目录来自部署机同步）
+      - ../strapi:/srv/app
+      - strapi_node_modules:/srv/app/node_modules
+      # 媒体库持久化（备份见 backup/backup.sh，验收 5/6）
+      - strapi_uploads:/srv/app/public/uploads
+    env_file:
+      # deploy/.env（strapi secrets + URL 链 + mysql 凭证；environment 段覆盖派生项）
+      - .env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "1337"
+      # nginx HTTPS 反代后 Koa 需信任 X-Forwarded-*（对方仓 .env.test 与
+      # config/server.ts 的 SERVER_PROXY 先例，TLS 反代场景必开）
+      SERVER_PROXY: "true"
+      # 生产 MySQL：容器自建 mysql 服务（绝不复用曾承载旧模型的库——新 volume 新库）
+      DATABASE_CLIENT: mysql
+      DATABASE_HOST: mysql
+      DATABASE_PORT: "3306"
+      DATABASE_NAME: ${MYSQL_DATABASE:?}
+      DATABASE_USERNAME: ${MYSQL_USER:?}
+      DATABASE_PASSWORD: ${MYSQL_PASSWORD:?}
+      DATABASE_SSL: "false"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    expose:
+      - "3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?deploy/.env 需 MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?}
+      MYSQL_USER: ${MYSQL_USER:?}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      # $$ 转义：容器内 shell 展开，密码不进 compose 日志/命令行
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+volumes:
+  next_cache:
+  mysql_data:
+  strapi_uploads:
+  strapi_node_modules:

@@ -1,0 +1,85 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pages",
+  "info": {
+    "singularName": "page",
+    "pluralName": "pages",
+    "displayName": "页面",
+    "description": "主站/数港全部落地页，以 sections 动态区组装"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "slug": {
+      "type": "string",
+      "required": true,
+      "unique": false,
+      "minLength": 1,
+      "regex": "^[A-Za-z0-9-_.~]+$"
+    },
+    "site": {
+      "type": "enumeration",
+      "enum": ["main", "hq"],
+      "default": "main",
+      "required": true
+    },
+    "sections": {
+      "type": "dynamiczone",
+      "components": [
+        "sections.hero",
+        "sections.card-grid",
+        "sections.signal-band",
+        "sections.process-flow",
+        "sections.split-media",
+        "sections.content-grid",
+        "sections.stat-strip",
+        "sections.cta-band",
+        "sections.logo-wall",
+        "sections.solution-list"
+      ]
+    },
+    "navTitle": {
+      "type": "string",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "navOrder": {
+      "type": "integer"
+    },
+    "navHidden": {
+      "type": "boolean",
+      "default": false
+    },
+    "navParent": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::page.page"
+    },
+    "ctaLabel": {
+      "type": "string",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "ctaUrl": {
+      "type": "string"
+    },
+    "disclaimer": {
+      "type": "text",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

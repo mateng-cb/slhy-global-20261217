@@ -1,0 +1,159 @@
+diff --git a/node_modules/strapi-plugin-oidc/dist/server/index.js b/node_modules/strapi-plugin-oidc/dist/server/index.js
+index f7b4900..f1adf7f 100644
+--- a/node_modules/strapi-plugin-oidc/dist/server/index.js
++++ b/node_modules/strapi-plugin-oidc/dist/server/index.js
+@@ -566,6 +566,11 @@ const OIDC_ERROR_DISPATCH = {
+     code: errorCodes.WHITELIST_CHECK_FAILED,
+     key: "whitelist_rejected"
+   },
++  portal_auth_denied: {
++    action: "whitelist_rejected",
++    code: errorCodes.WHITELIST_CHECK_FAILED,
++    key: "whitelist_rejected"
++  },
+   invalid_email: {
+     action: "login_failure",
+     code: errorCodes.TOKEN_EXCHANGE_FAILED,
+@@ -616,6 +621,22 @@ function resolveRedirectUri(config2) {
+   }
+   return `${publicUrl.replace(/\/+$/, "")}${OIDC_CALLBACK_PATH}`;
+ }
++function resolvePostLogoutRedirectUri(config2) {
++  const explicit = config2.OIDC_POST_LOGOUT_REDIRECT_URI;
++  if (typeof explicit === "string" && explicit.trim().length > 0) {
++    return explicit.trim();
++  }
++  return null;
++}
++function buildEndSessionRedirectUrl(config2, postLogoutRedirectUri) {
++  const endpoint = config2.OIDC_END_SESSION_ENDPOINT;
++  if (!endpoint || !postLogoutRedirectUri) return null;
++  const params = new URLSearchParams({
++    client_id: config2.OIDC_CLIENT_ID,
++    post_logout_redirect_uri: postLogoutRedirectUri
++  });
++  return `${endpoint}?${params.toString()}`;
++}
+ const jwksCache = /* @__PURE__ */ new Map();
+ let jwksDisabledWarned = false;
+ function getJwks(uri) {
+@@ -3994,6 +4015,32 @@ async function ensureUser(userService, oauthService2, email, userResponseData, c
+   return { user: existing, userCreated: false, rolesUpdated: true };
+ }
+ async function handleUserAuthentication(userService, oauthService2, roleService2, whitelistService2, userResponseData, config2, ctx) {
++  // Kezhi portal handbook path: phone match / binding / roles-on-create-only
++  const portalEnabled =
++    strapi.portalAppAuth &&
++    typeof strapi.portalAppAuth.isEnabled === "function" &&
++    strapi.portalAppAuth.isEnabled() &&
++    typeof strapi.portalAppAuth.resolveOrCreateFromOidc === "function";
++  if (portalEnabled) {
++    try {
++      const result = await strapi.portalAppAuth.resolveOrCreateFromOidc(userResponseData);
++      const jwtToken = await oauthService2.generateToken(result.user, ctx);
++      oauthService2.triggerSignInSuccess(result.user);
++      return {
++        activateUser: result.user,
++        jwtToken,
++        userCreated: Boolean(result.userCreated),
++        rolesUpdated: Boolean(result.rolesUpdated),
++        resolvedRoleNames: result.resolvedRoleNames || []
++      };
++    } catch (authErr) {
++      const code =
++        authErr && typeof authErr.code === "string" && authErr.code
++          ? authErr.code
++          : "oauth2_failed";
++      throw new OidcError("portal_auth_denied", code);
++    }
++  }
+   const email = String(userResponseData.email ?? "").toLowerCase();
+   if (!email || !isValidEmail(email)) {
+     throw new OidcError("invalid_email", errorMessages.INVALID_EMAIL);
+@@ -4028,7 +4075,7 @@ async function handleUserAuthentication(userService, oauthService2, roleService2
+ }
+ function classifyOidcError(e, userInfo) {
+   const kind = e instanceof OidcError ? e.kind : "unknown";
+-  const dispatch = OIDC_ERROR_DISPATCH[kind];
++  const dispatch = OIDC_ERROR_DISPATCH[kind] ?? OIDC_ERROR_DISPATCH.unknown;
+   const msg = toMessage(e);
+   let params;
+   if (kind === "id_token_parse_failed" || kind === "id_token_invalid" || kind === "provider_response_invalid" || kind === "unknown") {
+@@ -4154,6 +4201,15 @@ async function oidcSignInCallback(ctx) {
+   const oauthService2 = getOauthService();
+   const auditLog2 = getAuditLogService();
+   const locale = negotiateLocale(ctx.request.headers["accept-language"]);
++  if (ctx.query.error) {
++    const errCode = String(ctx.query.error) === "access_denied" ? "access_denied" : "oauth2_failed";
++    if (strapi.portalAppAuth && typeof strapi.portalAppAuth.buildAccessDeniedRedirectUrl === "function") {
++      return ctx.redirect(strapi.portalAppAuth.buildAccessDeniedRedirectUrl(errCode));
++    }
++    const publicUrl = String(strapi.config.get("server.url") || "").replace(/\/+$/, "");
++    const deniedPath = `/portal-access-denied?error=${encodeURIComponent(errCode)}`;
++    return ctx.redirect(publicUrl ? `${publicUrl}${deniedPath}` : deniedPath);
++  }
+   if (!ctx.query.code) {
+     await auditLog2.log({ action: "missing_code", ip: getClientIp(ctx) });
+     return ctx.send(oauthService2.renderSignUpError(t(locale, "user.missing_code"), locale));
+@@ -4209,6 +4265,15 @@ async function oidcSignInCallback(ctx) {
+     ctx.set("Content-Security-Policy", `script-src 'nonce-${nonce}'`);
+     ctx.send(oauthService2.renderSignUpSuccess(jwtToken, activateUser, nonce, locale));
+   } catch (e) {
++    if (e instanceof OidcError && e.kind === "portal_auth_denied") {
++      const code = e.message || "oauth2_failed";
++      if (strapi.portalAppAuth && typeof strapi.portalAppAuth.buildAccessDeniedRedirectUrl === "function") {
++        return ctx.redirect(strapi.portalAppAuth.buildAccessDeniedRedirectUrl(code));
++      }
++      const publicUrl = String(strapi.config.get("server.url") || "").replace(/\/+$/, "");
++      const deniedPath = `/portal-access-denied?error=${encodeURIComponent(code)}`;
++      return ctx.redirect(publicUrl ? `${publicUrl}${deniedPath}` : deniedPath);
++    }
+     await handleCallbackError(e, userInfo, auditLog2, oauthService2, ctx);
+   }
+ }
+@@ -4226,37 +4291,20 @@ async function isProviderSessionExpired(userinfoEndpoint, accessToken) {
+ async function logout(ctx) {
+   const config2 = getPluginConfig();
+   const auditLog2 = getAuditLogService();
+-  const logoutUrl = config2.OIDC_END_SESSION_ENDPOINT;
+-  const adminPanelUrl = strapi.config.get("admin.url", "/admin");
+-  const loginUrl = `${adminPanelUrl}/auth/login`;
+-  const whitelistService2 = getWhitelistService();
+-  const settings = await whitelistService2.getSettings();
+-  const fallbackUrl = resolveSkipLoginPage(strapi, settings?.skipLoginPage) ? OIDC_SIGN_IN_PATH : loginUrl;
++  // Always same-origin relative redirect. Absolute http://localhost/... Location
++  // headers are often blocked by Chromium as about:blank#blocked (esp. 127.0.0.1 vs localhost / HSTS).
++  const loggedOutUrl = "/portal-logged-out";
+   const isOidcSession = !!ctx.cookies.get(COOKIE_NAMES.authenticated);
+-  const accessToken = ctx.cookies.get(COOKIE_NAMES.accessToken);
+   const userEmail = ctx.cookies.get(COOKIE_NAMES.userEmail) ?? void 0;
+   clearAuthCookies(strapi, ctx);
+-  if (!isOidcSession) {
+-    return ctx.redirect(fallbackUrl);
+-  }
+-  const logAudit = (action) => userEmail ? auditLog2.log({ action, email: userEmail, ip: getClientIp(ctx) }) : Promise.resolve();
+-  if (logoutUrl && accessToken) {
+-    const expired = await isProviderSessionExpired(config2.OIDC_USERINFO_ENDPOINT, accessToken);
+-    if (expired) {
+-      await logAudit("session_expired").catch((err) => {
+-        strapi.log.error("[strapi-plugin-oidc] Audit log failed on session expiry:", err);
+-      });
+-      return ctx.redirect(fallbackUrl);
+-    }
+-    logAudit("logout").catch((err) => {
++  if (isOidcSession) {
++    const logAudit = (action) => userEmail ? auditLog2.log({ action, email: userEmail, ip: getClientIp(ctx) }) : Promise.resolve();
++    await logAudit("logout").catch((err) => {
+       strapi.log.error("[strapi-plugin-oidc] Audit log failed on logout:", err);
+     });
+-    return ctx.redirect(logoutUrl);
+   }
+-  await logAudit("logout").catch((err) => {
+-    strapi.log.error("[strapi-plugin-oidc] Audit log failed on logout:", err);
+-  });
+-  ctx.redirect(logoutUrl || fallbackUrl);
++  // 只清本地会话并跳到退出页，不走 Logto end-session（避免 post_logout_redirect_uri 未登记报错）
++  return ctx.redirect(loggedOutUrl);
+ }
+ const oidc = {
+   oidcSignIn,

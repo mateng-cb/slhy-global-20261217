@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_shared_meta_rows",
+  "info": {
+    "displayName": "元信息行"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

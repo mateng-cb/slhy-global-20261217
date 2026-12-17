@@ -1,0 +1,10 @@
+{
+  "name": "template-content-seed",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "初始内容种子：agent 生成 JSON + 幂等导入脚本（slug upsert，保留发布状态）",
+  "scripts": {
+    "seed": "node scripts/import.mjs"
+  }
+}

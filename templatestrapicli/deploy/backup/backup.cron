@@ -1,0 +1,5 @@
+# 10 号工单：每日备份 cron 定义（root 执行；脚本见同目录 backup.sh）。
+# 安装（cron.d 形态，路径按实际部署位置调整）：
+#   sudo cp backup.cron /etc/cron.d/template-cms-backup && sudo chmod 644 /etc/cron.d/template-cms-backup
+# 03:17 避开整点批处理高峰；产物与日志见 README 运维节。
+17 3 * * * root cd /opt/template-cms/deploy && bash backup/backup.sh >> /var/log/template-cms-backup.log 2>&1

@@ -1,0 +1,43 @@
+{
+  "collectionName": "components_sections_content_grids",
+  "info": {
+    "displayName": "内容卡网格",
+    "description": "洞察/出版物/新闻内容卡阵列；kind=news 时自动拉最新 newsLimit 条（不配 cards）"
+  },
+  "options": {},
+  "attributes": {
+    "head": {
+      "type": "component",
+      "repeatable": false,
+      "component": "elements.section-head"
+    },
+    "kind": {
+      "type": "enumeration",
+      "enum": ["insight", "publication", "news", "insightList"],
+      "default": "insight"
+    },
+    "cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.card"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "linkCards": {
+      "type": "boolean",
+      "default": false
+    },
+    "newsLimit": {
+      "type": "integer"
+    },
+    "moreLabel": {
+      "type": "string",
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "moreUrl": {
+      "type": "string"
+    }
+  }
+}
