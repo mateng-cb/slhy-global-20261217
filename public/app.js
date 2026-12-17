@@ -163,7 +163,7 @@ change(0)
 
 const ref=i=>'TO–'+String(300+i*7)
 const badge=a=>`<span class="badge ${a[0].toLowerCase()}">${a[0]}</span>`
-function miniLead(i){let a=listings[i];return link(`<small>${nameOf(a[1])} · ${a[2]}</small><strong>${a[3]} ${badge(a)}</strong>`,'project/'+i,'mini example-card')}
+function miniLead(i){let a=listings[i];return link(`<small>${nameOf(a[1])} · ${a[2]}</small><strong>${a[3]} ${badge(a)}</strong>`,'project/'+i,'mini')}
 function leadTable(rows){
 return `<div class="leadtable"><div class="tr cols"><div>Region</div><div>Organization profile</div><div>Type</div><div>Opportunity</div><div>Reference</div></div>
 ${rows.map(a=>{let i=listings.indexOf(a);return link(`<b>${nameOf(a[1])}</b><span>${a[2]}</span><span>${badge(a)}</span><strong>${a[3]}</strong><small>${ref(i)}</small>`,'project/'+i,'tr')}).join('')}</div>`}
@@ -205,7 +205,7 @@ const a=listings[i]
 if(!a)return market()
 main.innerHTML=`<section class="shell block back">${link('Market Connect','market')}<div class="profile"><div>
 ${tag(nameOf(a[1])+' &nbsp; / &nbsp; '+ref(i))}<h1>${a[3]}</h1><p class="deck">${a[4]}</p><h2>What to include</h2><p>${a[5]}</p>${cta('Discuss a similar opportunity','intro/'+i,'Regional network','global/'+a[1])}</div>
-<aside>${badge(a)}<span class="example-stamp" aria-hidden="true">Example</span><h2>${a[2]}</h2><p>${nameOf(a[1])} · ${ref(i)}</p><hr><h3>Private introduction</h3><p>This profile is an illustrative example, not a live listing. ${notice} ${link('How details are protected','privacy')}</p></aside></div></section><section class="shell block"><h2>Other opportunities</h2><p class="note">Illustrative examples, not live listings.</p>${leadTable(listings.filter(x=>x[1]===a[1]&&x!==a))}</section>`
+<aside>${badge(a)}<h2>${a[2]}</h2><p>${nameOf(a[1])} · ${ref(i)}</p><hr><h3>Private introduction</h3><p>This profile is an illustrative example, not a live listing. ${notice} ${link('How details are protected','privacy')}</p></aside></div></section><section class="shell block"><h2>Other opportunities</h2><p class="note">Illustrative examples, not live listings.</p>${leadTable(listings.filter(x=>x[1]===a[1]&&x!==a))}</section>`
 }
 function wall(){
  main.innerHTML=`<div class="shell display"><div class="flexheading"><div>${tag('Token Ocean  /  Market Connect')}<h1>Opportunity board</h1></div><div class="actions"><button class="btn light" id="pause">Pause</button><button class="btn light" id="next">Next</button>${link('Exit display','market','btn')}</div></div><p class="example-banner">Example content. Opportunities shown are illustrative examples, not live listings.</p><div id="rotator"></div><div class="flexheading"><div><p class="note">${notice}</p>${link('Post a listing','post')}<p>Listings go live after manual review by our team.</p></div><img src="art/post.svg" width="132" height="132" loading="lazy" alt="Open the listing form at tokenocean.net"></div></div>`
