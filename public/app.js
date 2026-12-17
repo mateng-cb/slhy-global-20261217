@@ -64,7 +64,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.drop')||e.target.cl
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('svmenu').hidden){menu(false);$('svc').focus()}else if(e.key==='Escape'&&$('nav').classList.contains('open')){mobile(false);$('hamb').focus()}})
 document.addEventListener('focusin',e=>{if(!e.target.closest('.drop'))menu(false);if(!e.target.closest('header'))mobile(false)})
 function atlas(active='',dark=false){
-return `<div class="atlas"><img src="art/${dark?'darkmap':'atlas'}.webp" alt="Illustrative map of regional inference opportunities">
+return `<div class="atlas"><img src="art/${dark?'darkmap':'atlas'}.webp" loading="lazy" alt="Illustrative map of regional inference opportunities">
 <svg aria-hidden="true" viewBox="0 0 893 410"><path d="M464 96 Q545 150 510 267 Q610 340 705 234 Q792 216 803 323 M510 267 Q406 229 331 305"/></svg>
 ${regions.map(([id,n,x,y])=>`<a class="pin ${active===id?'chosen':''} p${id}" style="left:${x}%;top:${y}%" href="#global/${id}"><b>${n}</b></a>`).join('')}</div>`}
 function hero(){
@@ -77,7 +77,7 @@ ${cta('Explore Token Factory','factory','Partner with us','partners')}</div></se
 function gallery(){
 return `<section class="gallery" id="gallery" aria-label="Explore four products">
 ${prod.map(([k,img,summary,desc],i)=>`<article class="pane ${k} ${i===galleryIndex?'on':''}">
-<img class="object" src="art/${img}.webp" alt="">
+<img class="object" src="art/${img}.webp" loading="lazy" alt="">
 <h2><button data-pane="${i}" aria-expanded="${i===galleryIndex}" aria-controls="copy-${k}">${pages[k][0]}<span aria-hidden="true"></span></button></h2>
 <div class="panecopy" id="copy-${k}" ${i===galleryIndex?'':'inert'}><h3>${summary}</h3><p>${desc}</p>${link('Explore '+pages[k][0],k,'btn')}</div>
 <span class="smalltitle">${summary}</span></article>`).join('')}</section>`}
@@ -143,10 +143,10 @@ const specs=[
  [['Coding agents','Pilot metric · Accepted changes',parts[0][1]],['Customer operations','Pilot metric · Resolved cases',parts[1][1]],['Knowledge workflows','Pilot metric · Verified answers',parts[2][1]]]
 ][i]
 let image=[
- `<figure class="blueprint"><img src="art/stack.webp" alt="Exploded Token Factory with GPU racks, optimization and distribution layers">${specs.map(([s],j)=>`<button data-layer="${j}">${s}</button>`).join('')}</figure>`,
+ `<figure class="blueprint"><img src="art/stack.webp" loading="lazy" alt="Exploded Token Factory with GPU racks, optimization and distribution layers">${specs.map(([s],j)=>`<button data-layer="${j}">${s}</button>`).join('')}</figure>`,
  `<div class="siteview">${atlas()}</div>`,
- `<div class="orb"><img src="art/ring.webp" alt=""><strong id="orbword">Shared API</strong></div>`,
- `<div class="orb"><img src="art/mesh.webp" alt="Connected AI workflows"></div>`
+ `<div class="orb"><img src="art/ring.webp" loading="lazy" alt=""><strong id="orbword">Shared API</strong></div>`,
+ `<div class="orb"><img src="art/mesh.webp" loading="lazy" alt="Connected AI workflows"></div>`
 ][i]
 main.innerHTML=subnav(k)+`<section class="producthead ph${i}"><div class="shell split"><div>${tag(messages[1])}<h1>${name}</h1><p class="deck">${messages[2]}</p>${cta(action,url,action2,url2)}</div>${image}</div></section>
 <section class="explorer"><div class="shell split"><div class="choices" aria-label="Explore ${name}">${specs.map(([s],j)=>`<button data-layer="${j}">${s}</button>`).join('')}</div>
@@ -208,7 +208,7 @@ ${tag(nameOf(a[1])+' &nbsp; / &nbsp; '+ref(i))}<h1>${a[3]}</h1><p class="deck">$
 <aside>${badge(a)}<span class="example-stamp" aria-hidden="true">Example</span><h2>${a[2]}</h2><p>${nameOf(a[1])} · ${ref(i)}</p><hr><h3>Private introduction</h3><p>This profile is an illustrative example, not a live listing. ${notice} ${link('How details are protected','privacy')}</p></aside></div></section><section class="shell block"><h2>Other opportunities</h2><p class="note">Illustrative examples, not live listings.</p>${leadTable(listings.filter(x=>x[1]===a[1]&&x!==a),true)}</section>`
 }
 function wall(){
- main.innerHTML=`<div class="shell display"><div class="flexheading"><div>${tag('Token Ocean  /  Market Connect')}<h1>Opportunity board</h1></div><div class="actions"><button class="btn light" id="pause">Pause</button><button class="btn light" id="next">Next</button>${link('Exit display','market','btn')}</div></div><p class="example-banner">Example content. Opportunities shown are illustrative examples, not live listings.</p><div id="rotator"></div><div class="flexheading"><div><p class="note">${notice}</p>${link('Post a listing','post')}<p>Listings go live after manual review by our team.</p></div><img src="art/post.svg" width="132" height="132" alt="Open the listing form at tokenocean.net"></div></div>`
+ main.innerHTML=`<div class="shell display"><div class="flexheading"><div>${tag('Token Ocean  /  Market Connect')}<h1>Opportunity board</h1></div><div class="actions"><button class="btn light" id="pause">Pause</button><button class="btn light" id="next">Next</button>${link('Exit display','market','btn')}</div></div><p class="example-banner">Example content. Opportunities shown are illustrative examples, not live listings.</p><div id="rotator"></div><div class="flexheading"><div><p class="note">${notice}</p>${link('Post a listing','post')}<p>Listings go live after manual review by our team.</p></div><img src="art/post.svg" width="132" height="132" loading="lazy" alt="Open the listing form at tokenocean.net"></div></div>`
  let offset=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
  const rotate=()=>{$('rotator').innerHTML=leadTable(listings.slice(offset,offset+6),true);offset=offset+6>=listings.length?0:offset+6}
  const sync=()=>{$('pause').textContent=paused?'Resume':'Pause'}
