@@ -1,0 +1,14 @@
+# Cloudflare Pages 安全响应头（输出目录根部的 _headers，Pages 部署时自动生效）。
+# 与 nginx.conf.example 的 D1 四件套逐字一致；nginx 的 always 修饰符在 Pages 无对应语法，已省略。
+# HSTS 同样暂不下发：确认所有网关子域名全站 HTTPS 后再加，说明见 nginx.conf.example。
+# 注意：# 开头行为注释；每条规则后紧跟缩进的头行；路径从输出目录（public/）根算起。
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  # img-src 允许 data: 是因为品牌 Logo 通过 <svg><image> 内嵌 brand.png。
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+
+# 图片资源缓存 1 小时，与 nginx.conf.example 的静态图片 location 一致。
+/art/*
+  Cache-Control: public, max-age=3600

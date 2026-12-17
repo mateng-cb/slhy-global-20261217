@@ -19,6 +19,14 @@
 3. 保留现有 `https://gateway.tokenocean.net/` 登录系统与域名配置；本包不含网关后台、凭据或登录数据库。
 4. 交接文档（`docs/`、`review/` 及本 README）不要放入对外目录。
 
+### Cloudflare Pages 部署
+
+亦可通过 GitHub → Cloudflare Pages 发布（发布目录为 `public/`）：
+
+1. 项目设置：Framework preset 选 **None**；Build command 留空；Build output directory 填 `public`。
+2. 安全响应头（CSP 四件套及图片缓存）来自 `public/_headers`，Pages 部署时自动下发；`nginx.conf.example` 保留给自建 nginx 场景，两者内容保持一致。
+3. 自定义域名 `tokenocean.net` 在 Pages 项目 Dashboard 的 Custom domains 中绑定（Pages 自带 HTTPS）。
+
 ## 本地验收
 
 ```bash
