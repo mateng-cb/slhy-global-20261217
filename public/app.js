@@ -165,8 +165,8 @@ const ref=i=>'TO–'+String(300+i*7)
 const badge=a=>`<span class="badge ${a[0].toLowerCase()}">${a[0]}</span>`
 function miniLead(i){let a=listings[i];return link(`<small>${nameOf(a[1])} · ${a[2]}</small><strong>${a[3]} ${badge(a)}</strong>`,'project/'+i,'mini example-card')}
 function leadTable(rows,watermark=false){
-return `<div class="leadtable"><div class="tr cols"><div>Region</div><div>Organization profile</div><div>Type</div><div>Opportunity</div><div>Reference</div></div>
-${rows.map(a=>{let i=listings.indexOf(a);return link(`<b>${nameOf(a[1])}</b><span>${a[2]}</span><span>${badge(a)}</span><strong>${a[3]}</strong><small>${ref(i)}</small>`,'project/'+i,'tr'+(watermark?' example-card':''))}).join('')}</div>`}
+return `<div class="leadtable"><div class="tr cols"><div>Region</div><div>Organization profile</div><div>Type</div><div>Opportunity</div></div>
+${rows.map(a=>{let i=listings.indexOf(a);return link(`<b>${nameOf(a[1])}</b><span>${a[2]}</span><span>${badge(a)}</span><strong>${a[3]}</strong>`,'project/'+i,'tr'+(watermark?' example-card':''))}).join('')}</div>`}
 const notice='Illustrative examples only. No live offers or verified capacity.'
 let marketState={region:'',query:'',type:'All'},libraryState={source:'',query:'',type:'All'}
 const fieldSearch=(text,val)=>`<label class="search"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input id="search" type="search" aria-label="${text}" placeholder="${text}" value="${esc(val)}"></label>`
