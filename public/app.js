@@ -7,6 +7,8 @@ const cta=(text,to,secondary='',to2='')=>`<div class="actions">${link(text,to,'b
 const tag=t=>`<p class="kicker">${t}</p>`
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sign='Connect Global Compute,<br><em>Fuel the Future of Intelligence</em>'
+const bannerA=`<p class="example-banner"><b>Example content.</b> Opportunities shown are illustrative examples, not live listings. <a href="#privacy">How listings data is used</a></p>`
+const bannerB=`<p class="example-banner"><b>Example content.</b> Opportunities shown are illustrative examples, not live listings. All submissions are manually reviewed before publication. <a href="#privacy">How listings data is used</a></p>`
 
 const bdEmail=$('bd-address').textContent.trim()
 const bdLink=`<a href="mailto:${bdEmail}" class="mail-link">${bdEmail}</a>`
@@ -84,21 +86,29 @@ const panes=all('.pane'),buttons=all('[data-pane]')
 function select(j){
  galleryIndex=j
  clearTimeout(alignTimer)
+ panes.forEach((el,i)=>{el.classList.toggle('on',j===i);buttons[i].setAttribute('aria-expanded',j===i);el.querySelector('.panecopy').toggleAttribute('inert',j!==i)})
+ syncTab()
  if(matchMedia('(max-width: 760px)').matches){
+  const origin=document.activeElement
   alignTimer=setTimeout(()=>{
+   // Skip the auto-scroll when the user has already moved focus or started scrolling.
+   if(document.activeElement!==origin&&!panes[j].contains(document.activeElement))return
    let box=panes[j].getBoundingClientRect()
    if(box.top<68||box.bottom>innerHeight)panes[j].scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
-  },matchMedia('(prefers-reduced-motion: reduce)').matches?0:530)
+  },280)
  }
- panes.forEach((el,i)=>{el.classList.toggle('on',j===i);buttons[i].setAttribute('aria-expanded',j===i);el.querySelector('.panecopy').toggleAttribute('inert',j!==i)})
 }
+// Roving tabindex: inside inactive (inert) panes the heading button is removed
+// from the tab order, so keyboard users can always Tab past the gallery.
+function syncTab(){buttons.forEach((b,i)=>b.setAttribute('tabindex',i===galleryIndex?'0':'-1'))}
+syncTab()
 panes.forEach((el,i)=>{
  el.onclick=e=>{if(e.target.closest('a'))return;if(i===galleryIndex){location.hash=prod[i][0];return}select(i)}
- buttons[i].onkeydown=e=>{let dir={ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[e.key];if(dir){e.preventDefault();const j=(i+dir+4)%4;select(j);buttons[j].focus({preventScroll:true})}}
+ buttons[i].onkeydown=e=>{let dir={ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[e.key];if(dir){e.preventDefault();const j=(i+dir+buttons.length)%buttons.length;select(j);buttons[j].focus({preventScroll:true})}}
 })
 }
 function home(only=false){
-main.innerHTML=(only?`<div class="shell pageintro">${tag('Token Ocean')}<h1>Products</h1><p class="deck">Explore how GPU capacity becomes a model service and reaches enterprise applications.</p></div>`:hero())+gallery()+
+main.innerHTML=(only?`<div class="shell pageintro">${tag('Token Ocean')}<h1>Products</h1><p class="deck">Explore how GPU capacity becomes a model service and reaches enterprise applications.</p></div>`:`<div class="shell">${bannerA}</div>`+hero())+gallery()+
 `<section class="shell split regional"><div>${tag('Global Network')}<h2>Global distribution.<br>Regional inference.<br><em>Local service.</em></h2>
 <p>Start with the region where users need a response. Explore infrastructure, model access and local delivery by market.</p>${link('Explore the network','global','btn')}</div>${atlas()}</section>
 <section class="shell twocol block"><div><div class="flexheading"><h2>Market Connect</h2>${link('All opportunities','market')}</div><p class="note">Sample opportunities · Company identities withheld</p>${[0,1,2].map(n=>miniLead(n)).join('')}</div>
@@ -153,10 +163,10 @@ change(0)
 
 const ref=i=>'TO–'+String(300+i*7)
 const badge=a=>`<span class="badge ${a[0].toLowerCase()}">${a[0]}</span>`
-function miniLead(i){let a=listings[i];return link(`<small>${nameOf(a[1])} · ${a[2]}</small><strong>${a[3]} ${badge(a)}</strong>`,'project/'+i,'mini')}
-function leadTable(rows){
+function miniLead(i){let a=listings[i];return link(`<small>${nameOf(a[1])} · ${a[2]}</small><strong>${a[3]} ${badge(a)}</strong>`,'project/'+i,'mini example-card')}
+function leadTable(rows,watermark=false){
 return `<div class="leadtable"><div class="tr cols"><div>Region</div><div>Organization profile</div><div>Type</div><div>Opportunity</div><div>Reference</div></div>
-${rows.map(a=>{let i=listings.indexOf(a);return link(`<b>${nameOf(a[1])}</b><span>${a[2]}</span><span>${badge(a)}</span><strong>${a[3]}</strong><small>${ref(i)}</small>`,'project/'+i,'tr')}).join('')}</div>`}
+${rows.map(a=>{let i=listings.indexOf(a);return link(`<b>${nameOf(a[1])}</b><span>${a[2]}</span><span>${badge(a)}</span><strong>${a[3]}</strong><small>${ref(i)}</small>`,'project/'+i,'tr'+(watermark?' example-card':''))}).join('')}</div>`}
 const notice='Illustrative examples only. No live offers or verified capacity.'
 let marketState={region:'',query:'',type:'All'},libraryState={source:'',query:'',type:'All'}
 const fieldSearch=(text,val)=>`<label class="search"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input id="search" type="search" aria-label="${text}" placeholder="${text}" value="${esc(val)}"></label>`
@@ -165,11 +175,11 @@ const tabs=types=>`<div class="tabs">${types.map(v=>`<button data-filter="${v}">
 function market(id){
 let s=marketState
 if(regionBy(id))s.region=id
-main.innerHTML=`<section class="marketh"><div class="shell">${tag('Global opportunities')}<h1>Market Connect</h1><p>Find compute, model services and regional partners.</p>
+main.innerHTML=`<div class="shell">${bannerB}</div>`+`<section class="marketh"><div class="shell">${tag('Global opportunities')}<h1>Market Connect</h1><p>Find compute, model services and regional partners.</p>
 <div class="actions">${link('Post a listing','post','btn')}${link('Event display','wall','btn light')}</div></div></section>
 <section class="shell collection"><div class="tools">${tabs(['All','Supply','Demand'])}${selectField('Region',[['','All regions'],...regions],'select',s.region)}${fieldSearch('Search opportunities',s.query)}</div>
 <div class="resultsmeta"><span id="count" aria-live="polite"></span><span>${notice}</span></div><div id="results"></div>
-<p class="note disclosure">Only an organization profile and a broad region are shown. An introduction would require both parties’ approval. ${link('Data use','privacy')}</p></section>`
+<p class="note disclosure">All opportunities shown are illustrative examples, not live listings. Only an organization profile and a broad region are displayed. An introduction would require both parties’ approval. ${link('Data use','privacy')}</p></section>`
 bindFilter(true)
 }
 function bindFilter(m){
@@ -182,7 +192,7 @@ function render(){
   return (s.type==='All'||a[m?0:1]===s.type)&&(!s[attr]||place===s[attr])&&text.join(' ').toLowerCase().includes(s.query.trim().toLowerCase())
  })
  $('count').textContent=rows.length+(m?(rows.length===1?' opportunity':' opportunities'):(rows.length===1?' publication':' publications'))
- $('results').innerHTML=rows.length?(m?leadTable(rows):rows.map(reportRow).join('')):`<div class="empty">No matches for these filters. <button id="reset" class="more">Clear filters</button></div>`
+ $('results').innerHTML=rows.length?(m?leadTable(rows,true):rows.map(reportRow).join('')):`<div class="empty">No matches for these filters. <button id="reset" class="more">Clear filters</button></div>`
  if(!rows.length)$('reset').onclick=()=>{s.type='All';s.query=$('search').value='';s[attr]=$('select').value='';render()}
 }
 $('select').onchange=e=>{s[attr]=e.target.value;render()}
@@ -195,12 +205,12 @@ const a=listings[i]
 if(!a)return market()
 main.innerHTML=`<section class="shell block back">${link('Market Connect','market')}<div class="profile"><div>
 ${tag(nameOf(a[1])+' &nbsp; / &nbsp; '+ref(i))}<h1>${a[3]}</h1><p class="deck">${a[4]}</p><h2>What to include</h2><p>${a[5]}</p>${cta('Discuss a similar opportunity','intro/'+i,'Regional network','global/'+a[1])}</div>
-<aside>${badge(a)}<h2>${a[2]}</h2><p>${nameOf(a[1])} · ${ref(i)}</p><hr><h3>Private introduction</h3><p>${notice}</p>${link('How details are protected','privacy')}</aside></div></section><section class="shell block"><h2>Other opportunities</h2>${leadTable(listings.filter(x=>x[1]===a[1]&&x!==a))}</section>`
+<aside>${badge(a)}<span class="example-stamp" aria-hidden="true">Example</span><h2>${a[2]}</h2><p>${nameOf(a[1])} · ${ref(i)}</p><hr><h3>Private introduction</h3><p>This profile is an illustrative example, not a live listing. ${notice} ${link('How details are protected','privacy')}</p></aside></div></section><section class="shell block"><h2>Other opportunities</h2><p class="note">Illustrative examples, not live listings.</p>${leadTable(listings.filter(x=>x[1]===a[1]&&x!==a),true)}</section>`
 }
 function wall(){
- main.innerHTML=`<div class="shell display"><div class="flexheading"><div>${tag('Token Ocean  /  Market Connect')}<h1>Opportunity board</h1></div><div class="actions"><button class="btn light" id="pause">Pause</button><button class="btn light" id="next">Next</button>${link('Exit display','market','btn')}</div></div><div id="rotator"></div><div class="flexheading"><div><p class="note">${notice}</p>${link('Post a listing','post')}<p>Scan to prepare a listing for review.</p></div><img src="art/post.svg" width="132" height="132" alt="Open the listing form at tokenocean.net"></div></div>`
+ main.innerHTML=`<div class="shell display"><div class="flexheading"><div>${tag('Token Ocean  /  Market Connect')}<h1>Opportunity board</h1></div><div class="actions"><button class="btn light" id="pause">Pause</button><button class="btn light" id="next">Next</button>${link('Exit display','market','btn')}</div></div><p class="example-banner">Example content. Opportunities shown are illustrative examples, not live listings.</p><div id="rotator"></div><div class="flexheading"><div><p class="note">${notice}</p>${link('Post a listing','post')}<p>Listings go live after manual review by our team.</p></div><img src="art/post.svg" width="132" height="132" alt="Open the listing form at tokenocean.net"></div></div>`
  let offset=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
- const rotate=()=>{$('rotator').innerHTML=leadTable(listings.slice(offset,offset+6));offset=(offset+6)%listings.length}
+ const rotate=()=>{$('rotator').innerHTML=leadTable(listings.slice(offset,offset+6),true);offset=offset+6>=listings.length?0:offset+6}
  const sync=()=>{$('pause').textContent=paused?'Resume':'Pause'}
  $('pause').onclick=()=>{paused=!paused;sync()};$('next').onclick=rotate;rotate();sync()
  cycle=setInterval(()=>{if(!paused&&!document.hidden&&!$('rotator').contains(document.activeElement))rotate()},10000)
@@ -234,14 +244,14 @@ main.innerHTML=`<section class="about"><div class="shell">${tag('Company')}<h1>A
 <section class="shell block mission"><div>${tag('Our mission')}<h2>${sign}</h2></div><p>We connect available compute with applications that need it. Our teams and partners bring hardware, model engineering and commercial distribution together around a specific workload.</p></section>
 <section class="shell split regional"><div><h2>One model.<br>Multiple markets.</h2><p>Each region has its own infrastructure, language needs and support requirements. We help define who operates the service and how it reaches local customers.</p>${link('Explore the network','global')}</div>${atlas()}</section>`+productStory('company')+closePanel('Work with Token Ocean.','Explore partnerships','partners','Visit Insights Lab','insights')
 }
-const topics={contact:['Contact Token Ocean','Tell us what you want to run, where it will run and what a successful project looks like.'],capacity:['Capacity review','Describe your GPU profile, site readiness and commercial goals.'],site:['Site requirements','Outline power, cooling, connectivity and the target delivery window.'],inquiry:['Inference pricing','Describe the model family, deployment type and response targets.'],pilot:['Enterprise pilot','Outline your workflow, languages and acceptance criteria.'],partnership:['Partner with us','Tell us what your team can contribute and what you need from a partner.'],intro:['Discuss a similar opportunity','This profile is an example. Tell us what you can offer or what you need.'],post:['Post a listing','Prepare a public profile and email it to our team for review.']}
+const topics={contact:['Contact Token Ocean','Tell us what you want to run, where it will run and what a successful project looks like.'],capacity:['Capacity review','Describe your GPU profile, site readiness and commercial goals.'],site:['Site requirements','Outline power, cooling, connectivity and the target delivery window.'],inquiry:['Inference pricing','Describe the model family, deployment type and response targets.'],pilot:['Enterprise pilot','Outline your workflow, languages and acceptance criteria.'],partnership:['Partner with us','Tell us what your team can contribute and what you need from a partner.'],intro:['Discuss a similar opportunity','This profile is an example. Tell us what you can offer or what you need.'],post:['Post a listing','Prepare a public profile and email it to our team. All submissions are manually reviewed before publication.']}
 function brief(k,id){
 let [t,help]=topics[k],a=k==='intro'?listings[+id]:null,post=k==='post'
 if(k==='intro'&&!a)return market()
 const focus=new Map([['compute','Compute supply'],['model','Model engineering'],['research','Research and publication rights'],['channel','Distribution partnership']])
 const sub=a?ref(+id)+' · '+a[3]:k==='partnership'?focus.get(id)||'':''
 const back=a?'project/'+id:post?'market':k==='partnership'?'partners':'home'
-main.innerHTML=`<section class="shell brief block"><div>${tag(post||a?'Market Connect':'Token Ocean')}<h1>${t}</h1><p class="deck">${help}</p>
+main.innerHTML=`<section class="shell brief block"><div>${tag(post||a?'Market Connect':'Token Ocean')}<h1>${t}</h1><p class="deck">${help}</p>${post?bannerA:''}
 <div class="business-mail"><span>Business inquiries</span><div>${bdLink}<button type="button" class="more" id="copy-address">Copy email</button></div><div id="mail-status" role="status"></div></div>
 ${!post&&!a?`<nav class="topicnav" aria-label="Inquiry topics">${Object.entries(topics).slice(0,6).map(([v,[n]])=>link(v==='contact'?'General inquiry':n,v,v===k?'current':'')).join('')}</nav>`:`<div class="private">${a?ref(+id)+' · '+nameOf(a[1])+' · '+a[2]:'Anonymous organization profile'}<p>Keep names, contacts, site addresses, prices and exact volumes out of your draft.</p></div>`}</div>
 <div class="paper"><h2>${post?'Listing preview':'Project brief'}</h2><p class="note">Review your brief, then open it in your email app to send it to Token Ocean. Keep confidential information out of your message.</p>
