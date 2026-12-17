@@ -25,7 +25,8 @@
 
 1. 项目设置：Framework preset 选 **None**；Build command 留空；Build output directory 填 `public`。
 2. 安全响应头（CSP 四件套及图片缓存）来自 `public/_headers`，Pages 部署时自动下发；`nginx.conf.example` 保留给自建 nginx 场景，两者内容保持一致。
-3. 自定义域名 `tokenocean.net` 在 Pages 项目 Dashboard 的 Custom domains 中绑定（Pages 自带 HTTPS）。
+3. 旧站 URL 兼容：`public/404.html` 作为所有未匹配路径的 404 页（Pages 自动兜底；nginx 走 `error_page 404`），`public/_redirects` 将旧站路径（如 `/gateway`、`/agents/*`、`/idc/*`）301 到首页对应区块。
+4. 自定义域名 `tokenocean.net` 在 Pages 项目 Dashboard 的 Custom domains 中绑定（Pages 自带 HTTPS）。
 
 ## 本地验收
 

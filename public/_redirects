@@ -1,0 +1,34 @@
+# Cloudflare Pages _redirects — legacy URL compatibility.
+# The previous site was a path-routed Next.js app; this static site is a single
+# hash-routed page, so legacy paths 301 to the closest real destination.
+# Syntax: [source] [destination] [code] — one rule per line, "#" starts a comment.
+# Rules are evaluated top to bottom (first match wins): exact paths first, then
+# splat (*) fallbacks for subtrees. Destinations may carry #fragments — fragments
+# are resolved by the browser (see Cloudflare Pages redirects docs).
+# Redirect targets are section anchors that exist on the homepage:
+#   /agents* -> /#enterprise  (Enterprise AI: AI agents & application pilots)
+#   /idc*    -> /#market      (Market Connect: data center & compute providers)
+# Everything else goes to / because no closer target exists in the static site.
+# NOTE: / itself is intentionally absent — these rules only match legacy paths,
+# so the homepage can never be caught by them. Unmatched unknown paths (e.g. the
+# old generated /sitemap-0.xml) fall through to 404.html with a real 404 status,
+# so no explicit rules are added for them.
+
+# Legacy gateway aliases (old product landing page and its alternative spelling)
+/ai-gateway / 301
+/gateway / 301
+
+# Legacy AI Agent platform (exact path first, then all subpages like /agents/<category>/<slug>)
+/agents /#enterprise 301
+/agents/* /#enterprise 301
+
+# Legacy IDC directory (exact path first, then deep detail pages like /idc/<country>/<city>/<slug>)
+/idc /#market 301
+/idc/* /#market 301
+
+# Legacy account, auth and utility pages (from the old robots.txt)
+/signup / 301
+/login / 301
+/forgot-password / 301
+/account / 301
+/search / 301

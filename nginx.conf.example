@@ -6,6 +6,13 @@ server {
     charset utf-8;
     autoindex off;
 
+    # Custom 404 page (public/404.html). It stays a publicly reachable asset
+    # (direct GET /404.html returns 200), matching Cloudflare Pages behavior.
+    # Because error_page keeps the original URI (e.g. /legacy/path), the page
+    # must only reference root-absolute assets (/favicon.ico, /brand.png) —
+    # which it does.
+    error_page 404 /404.html;
+
     # Security response headers. HSTS is intentionally not enabled yet:
     # confirm every gateway subdomain serves full HTTPS site-wide first,
     # then add e.g. `add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;`
@@ -34,4 +41,44 @@ server {
         add_header Referrer-Policy strict-origin-when-cross-origin always;
         add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'" always;
     }
+
+    # ---- Legacy URL compatibility (301) -------------------------------------
+    # The previous site was a path-routed Next.js app; this static site is a
+    # single hash-routed page (/), so legacy paths 301 to the closest real
+    # section (same targets as public/_redirects):
+    #   /agents* -> /#enterprise  (Enterprise AI: agents & AI application pilots)
+    #   /idc*    -> /#market      (Market Connect: data center & compute providers)
+    # Everything else goes to /. Exact locations (=) are evaluated before the
+    # prefix locations (^~); `^~` also keeps the subtree out of the regex image
+    # location above. A request for / itself never enters these locations, so
+    # the homepage cannot be caught. Unknown paths (e.g. old /sitemap-0.xml)
+    # keep falling through to error_page 404, so no rules are added for them.
+
+    # Legacy gateway aliases (old product landing page and its alternative spelling)
+    location = /ai-gateway { return 301 /; }
+    location = /gateway { return 301 /; }
+
+    # Legacy AI Agent platform: landing page, then all subpages (/agents/<category>/<slug>)
+    location = /agents { return 301 /#enterprise; }
+    location ^~ /agents/ { return 301 /#enterprise; }
+
+    # Legacy IDC directory: listing page, then deep detail pages (/idc/<country>/<city>/<slug>)
+    location = /idc { return 301 /#market; }
+    location ^~ /idc/ { return 301 /#market; }
+
+    # Legacy account, auth and utility pages (from the old robots.txt)
+    location = /signup { return 301 /; }
+    location = /login { return 301 /; }
+    location = /forgot-password { return 301 /; }
+    location = /account { return 301 /; }
+    location = /search { return 301 /; }
+
+    # NOTE on headers for the redirect locations above: they intentionally carry
+    # no add_header directives. `return 301` responses keep the server-level
+    # security headers (the four at server scope are inherited because these
+    # locations declare none of their own), while a location-level add_header
+    # would suppress that inheritance — e.g. a Cache-Control there would drop
+    # nosniff/X-Frame-Options/CSP from the 301 responses.
+    # The fragment target (#enterprise / #market) is resolved by the browser and
+    # is not sent to the server, so it cannot affect matching or caching.
 }
