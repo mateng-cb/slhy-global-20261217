@@ -179,7 +179,7 @@ input,textarea,select{border:1px solid #b9cee3;border-radius:4px;padding:11px 14
 input,select{height:48px}select{appearance:none;padding-right:41px}.select:after{position:absolute;pointer-events:none;right:17px;top:calc(50% - 5px)}
 .resultsmeta{padding:19px 0;font-size:.93rem;color:var(--muted)}.resultsmeta>span:first-child{font-weight:550;color:var(--ink);flex-shrink:0}
 .leadtable{border-top:1px solid var(--rule)}
-.tr{display:grid;grid-template-columns:16% 28% 16% 40%;align-items:center;min-height:72px;border-bottom:1px solid var(--rule);padding:13px 17px;font-size:clamp(1rem,1.13vw,1.3rem)}
+.tr{display:grid;grid-template-columns:16% 26% 14% 33% 11%;align-items:center;min-height:72px;border-bottom:1px solid var(--rule);padding:13px 17px;font-size:clamp(1rem,1.13vw,1.3rem)}
 .tr>*{padding-right:10px}.tr strong{font-weight:550}.tr>span,.tr small{color:var(--muted)}
 .tr>:last-child{text-align:right;padding:0}.tr small{font: .91rem var(--mono)}
 .tr.cols{min-height:42px;font-size:.91rem;font-weight:550;background:#eaf4ff;color:#32557b}

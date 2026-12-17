@@ -164,9 +164,9 @@ change(0)
 const ref=i=>'TO–'+String(300+i*7)
 const badge=a=>`<span class="badge ${a[0].toLowerCase()}">${a[0]}</span>`
 function miniLead(i){let a=listings[i];return link(`<small>${nameOf(a[1])} · ${a[2]}</small><strong>${a[3]} ${badge(a)}</strong>`,'project/'+i,'mini example-card')}
-function leadTable(rows,watermark=false){
-return `<div class="leadtable"><div class="tr cols"><div>Region</div><div>Organization profile</div><div>Type</div><div>Opportunity</div></div>
-${rows.map(a=>{let i=listings.indexOf(a);return link(`<b>${nameOf(a[1])}</b><span>${a[2]}</span><span>${badge(a)}</span><strong>${a[3]}</strong>`,'project/'+i,'tr'+(watermark?' example-card':''))}).join('')}</div>`}
+function leadTable(rows){
+return `<div class="leadtable"><div class="tr cols"><div>Region</div><div>Organization profile</div><div>Type</div><div>Opportunity</div><div>Reference</div></div>
+${rows.map(a=>{let i=listings.indexOf(a);return link(`<b>${nameOf(a[1])}</b><span>${a[2]}</span><span>${badge(a)}</span><strong>${a[3]}</strong><small>${ref(i)}</small>`,'project/'+i,'tr')}).join('')}</div>`}
 const notice='Illustrative examples only. No live offers or verified capacity.'
 let marketState={region:'',query:'',type:'All'},libraryState={source:'',query:'',type:'All'}
 const fieldSearch=(text,val)=>`<label class="search"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg><input id="search" type="search" aria-label="${text}" placeholder="${text}" value="${esc(val)}"></label>`
@@ -192,7 +192,7 @@ function render(){
   return (s.type==='All'||a[m?0:1]===s.type)&&(!s[attr]||place===s[attr])&&text.join(' ').toLowerCase().includes(s.query.trim().toLowerCase())
  })
  $('count').textContent=rows.length+(m?(rows.length===1?' opportunity':' opportunities'):(rows.length===1?' publication':' publications'))
- $('results').innerHTML=rows.length?(m?leadTable(rows,true):rows.map(reportRow).join('')):`<div class="empty">No matches for these filters. <button id="reset" class="more">Clear filters</button></div>`
+ $('results').innerHTML=rows.length?(m?leadTable(rows):rows.map(reportRow).join('')):`<div class="empty">No matches for these filters. <button id="reset" class="more">Clear filters</button></div>`
  if(!rows.length)$('reset').onclick=()=>{s.type='All';s.query=$('search').value='';s[attr]=$('select').value='';render()}
 }
 $('select').onchange=e=>{s[attr]=e.target.value;render()}
@@ -205,12 +205,12 @@ const a=listings[i]
 if(!a)return market()
 main.innerHTML=`<section class="shell block back">${link('Market Connect','market')}<div class="profile"><div>
 ${tag(nameOf(a[1])+' &nbsp; / &nbsp; '+ref(i))}<h1>${a[3]}</h1><p class="deck">${a[4]}</p><h2>What to include</h2><p>${a[5]}</p>${cta('Discuss a similar opportunity','intro/'+i,'Regional network','global/'+a[1])}</div>
-<aside>${badge(a)}<span class="example-stamp" aria-hidden="true">Example</span><h2>${a[2]}</h2><p>${nameOf(a[1])} · ${ref(i)}</p><hr><h3>Private introduction</h3><p>This profile is an illustrative example, not a live listing. ${notice} ${link('How details are protected','privacy')}</p></aside></div></section><section class="shell block"><h2>Other opportunities</h2><p class="note">Illustrative examples, not live listings.</p>${leadTable(listings.filter(x=>x[1]===a[1]&&x!==a),true)}</section>`
+<aside>${badge(a)}<span class="example-stamp" aria-hidden="true">Example</span><h2>${a[2]}</h2><p>${nameOf(a[1])} · ${ref(i)}</p><hr><h3>Private introduction</h3><p>This profile is an illustrative example, not a live listing. ${notice} ${link('How details are protected','privacy')}</p></aside></div></section><section class="shell block"><h2>Other opportunities</h2><p class="note">Illustrative examples, not live listings.</p>${leadTable(listings.filter(x=>x[1]===a[1]&&x!==a))}</section>`
 }
 function wall(){
  main.innerHTML=`<div class="shell display"><div class="flexheading"><div>${tag('Token Ocean  /  Market Connect')}<h1>Opportunity board</h1></div><div class="actions"><button class="btn light" id="pause">Pause</button><button class="btn light" id="next">Next</button>${link('Exit display','market','btn')}</div></div><p class="example-banner">Example content. Opportunities shown are illustrative examples, not live listings.</p><div id="rotator"></div><div class="flexheading"><div><p class="note">${notice}</p>${link('Post a listing','post')}<p>Listings go live after manual review by our team.</p></div><img src="art/post.svg" width="132" height="132" loading="lazy" alt="Open the listing form at tokenocean.net"></div></div>`
  let offset=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches
- const rotate=()=>{$('rotator').innerHTML=leadTable(listings.slice(offset,offset+6),true);offset=offset+6>=listings.length?0:offset+6}
+ const rotate=()=>{$('rotator').innerHTML=leadTable(listings.slice(offset,offset+6));offset=offset+6>=listings.length?0:offset+6}
  const sync=()=>{$('pause').textContent=paused?'Resume':'Pause'}
  $('pause').onclick=()=>{paused=!paused;sync()};$('next').onclick=rotate;rotate();sync()
  cycle=setInterval(()=>{if(!paused&&!document.hidden&&!$('rotator').contains(document.activeElement))rotate()},10000)
