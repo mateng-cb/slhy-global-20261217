@@ -1,6 +1,6 @@
 'use strict'
 const $=id=>document.getElementById(id),main=$('main'),all=s=>Array.from(document.querySelectorAll(s))
-const gateway='https://gateway.tokenocean.net/'
+const gateway='https://gateway.tokenocean.net/sign-in'
 const ext=url=>`href="${url}" target="_blank" rel="noopener noreferrer"`
 const link=(label,key,c='more')=>`<a class="${c}" ${key==='console'?ext(gateway):'href="#'+key+'"'}>${label}</a>`
 const cta=(text,to,secondary='',to2='')=>`<div class="actions">${link(text,to,'btn')}${secondary?link(secondary,to2,'btn light'):''}</div>`
