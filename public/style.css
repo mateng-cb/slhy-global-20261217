@@ -389,12 +389,6 @@ h2,.twocol h2{font-size:clamp(1.7rem,5.6vw,2.4rem)}.deck{font-size:1.05rem;margi
 .mail-actions{margin-top:19px;gap:13px 18px}
 .mail-notice{padding:14px 16px;margin:24px 0 12px;border-left:3px solid var(--blue);background:var(--pale);color:var(--ink)}
 
-/* Example-content disclosure (A2): banner only. EXAMPLE watermarks/stamps
-   were removed by request (2026-12-17) — disclosure banners and copy remain. */
-.example-banner{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;margin:18px 0;padding:11px 17px;font-size:.94rem;line-height:1.5;color:#526983;background:var(--pale);border:1px solid var(--rule);border-radius:5px}
-.example-banner b{color:var(--ink);font-weight:600}
-.example-banner a{color:var(--blue);font-weight:550;border-bottom:1px solid #a4c9ef}
-.example-banner a:hover{color:var(--deep);border-color:currentColor}
-.display .example-banner{margin:0 0 2vh;font-size:.95rem}
-.brief .example-banner{margin:20px 0 4px}
+/* Example-content banners removed by request (2026-12-17/18): the
+   example-banner block and all disclosure watermarks are gone. */
 .profile aside{position:relative}
